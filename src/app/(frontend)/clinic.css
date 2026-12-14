@@ -18,13 +18,7 @@
   font-display: swap;
 }
 :root {
-  --navy: #103f35;
-  --blue: #22674f;
-  --teal: #588764;
-  --pale: #eff4ed;
-  --line: #d9e2d8;
-  --muted: #4a6259;
-  --paper: #faf8f1;
+  --paper: #f2fbfb;
   --display: News, Georgia, serif;
 }
 html {
@@ -32,19 +26,19 @@ html {
 }
 body {
   font-family: DM, Arial, sans-serif;
-  background: #fffefa;
+  background: #ffffff;
 }
 .container {
   width: min(86%, 1300px);
   max-width: none;
 }
 :focus-visible {
-  outline: 3px solid #b4813c;
+  outline: 3px solid #147d92;
   outline-offset: 5px;
 }
 .site-header {
-  background: #fffefa;
-  border-color: #183f3214;
+  background: #ffffff;
+  border-color: #102a4314;
 }
 .nav-wrap {
   min-height: 86px;
@@ -53,6 +47,7 @@ body {
   gap: 9px;
   flex-shrink: 0;
 }
+.lotus { color: var(--blue); }
 .brand strong {
   font: 550 27px/1 var(--display);
   letter-spacing: -1px;
@@ -80,7 +75,7 @@ body {
 .appointment-form-wrap > .button,
 .appointment-form .appointment-submit {
   gap: 12px;
-  background: #144e3d;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
   color: white;
   box-shadow: none;
   border: 1px solid transparent;
@@ -117,7 +112,7 @@ body {
 .appointment-form .appointment-submit:hover {
   box-shadow: none;
   color: white;
-  background: #28624d;
+  background: #0e6f7e;
   text-decoration: none;
 }
 .mobile-book {
@@ -146,7 +141,6 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: 50% 42%;
-  filter: sepia(0.14) saturate(0.85);
 }
 .scene::after {
   content: '';
@@ -154,9 +148,9 @@ body {
   background: linear-gradient(
     90deg,
     var(--paper) 0%,
-    rgba(250, 248, 241, 0.98) 12%,
-    rgba(250, 248, 241, 0.85) 24%,
-    rgba(250, 248, 241, 0.35) 40%,
+    rgba(242, 251, 251, 0.98) 12%,
+    rgba(242, 251, 251, 0.85) 24%,
+    rgba(242, 251, 251, 0.35) 40%,
     transparent 57%
   );
 }
@@ -196,7 +190,7 @@ body {
   content: '';
   width: 38px;
   height: 2px;
-  background: #b1864e;
+  background: #1aa39a;
 }
 .welcome h1,
 .welcome h2 {
@@ -208,7 +202,7 @@ body {
 .welcome h1 em {
   display: block;
   font-weight: 410;
-  color: #47765a;
+  color: #107887;
 }
 .welcome h2 {
   font-size: clamp(41px, 4.1vw, 68px);
@@ -218,7 +212,7 @@ body {
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.7;
   max-width: min(90%, 47ch);
-  color: #41574f;
+  color: #496478;
   margin: 22px 0 30px;
 }
 .welcome-links,
@@ -234,7 +228,7 @@ body {
 .profile-link {
   font-size: 15px;
   font-weight: 600;
-  border-bottom: 1px solid #78998b;
+  border-bottom: 1px solid #7ba8b2;
   padding: 4px 0;
 }
 .slide-nav {
@@ -249,13 +243,13 @@ body {
   width: 41px;
   height: 41px;
   background: #fff6;
-  border: 1px solid #b8c6b9;
+  border: 1px solid #b9d4d8;
   border-radius: 100%;
   display: grid;
   place-items: center;
 }
 .slide-nav button:hover {
-  background: #e4ede1;
+  background: #e2f5f5;
 }
 .slide-nav button:first-child {
   transform: rotate(180deg);
@@ -267,17 +261,20 @@ body {
 .slide-meter {
   width: 90px;
   height: 2px;
-  background: #d7ddd2;
+  background: #d7e8ea;
 }
 .slide-meter i {
   display: block;
   height: 100%;
-  background: #396451;
+  background: #147d92;
   transition: width 0.3s;
 }
-.visit,
+.visit {
+  background: #0e6f7e;
+  color: white;
+}
 .footer {
-  background: #103f35;
+  background: #0d2638;
   color: #fff;
 }
 .visit .container {
@@ -289,7 +286,7 @@ body {
   gap: 18px;
   font-size: 14px;
   line-height: 1.55;
-  color: #e2eae2;
+  color: #f2fbfb;
 }
 .visit a:not(:first-child) {
   padding-left: clamp(20px, 3vw, 50px);
@@ -309,7 +306,7 @@ body {
   height: 30px;
   flex-shrink: 0;
   stroke-width: 1.35;
-  color: #e7ca91;
+  color: #bff8ef;
 }
 .visit a:hover b {
   text-decoration: underline;
@@ -413,12 +410,12 @@ main .consultation-card > p,
 }
 .developmental-card,
 .page-cta {
-  background: #174b3e;
+  background: #0e6f7e;
   color: white;
 }
 .developmental-card .eyebrow,
 .developmental-card p {
-  color: #eff4ed;
+  color: #eef8f8;
 }
 .developmental-card .developmental-concerns a {
   font-size: 15px;
@@ -427,7 +424,7 @@ main .consultation-card > p,
   background: #ffffff30;
 }
 .stars {
-  color: #a37638;
+  color: #e5a832;
 }
 .footer-title {
   font: 500 26px var(--display);
@@ -435,7 +432,7 @@ main .consultation-card > p,
 .footer a,
 .footer p,
 .footer .muted {
-  color: #edf4ef;
+  color: #d8e5eb;
   overflow-wrap: anywhere;
 }
 .footer-grid {
@@ -448,8 +445,8 @@ main .consultation-card > p,
   min-width: 0;
   min-height: 0;
   padding: 0;
-  background: #187856;
-  box-shadow: 0 4px 18px #123b342c;
+  background: var(--whatsapp-button-color, #25d366);
+  box-shadow: 0 4px 18px #102a432c;
   border: 2px solid white;
   right: 18px;
   bottom: 18px;
@@ -534,7 +531,7 @@ main .consultation-card > p,
     left: 30%;
   }
   .scene::after {
-    background: linear-gradient(90deg, var(--paper) 6%, #faf8f1ee 21%, transparent 60%);
+    background: linear-gradient(90deg, var(--paper) 6%, #f2fbfbee 21%, transparent 60%);
   }
   .visit svg {
     width: 23px;
@@ -707,7 +704,7 @@ main .consultation-card > p,
   margin: 0 2px 3px 6px;
 }
 .page-cta p {
-  color: #f0f4ee;
+  color: #eef8f8;
 }
 .page-cta .button {
   color: var(--navy);
@@ -735,7 +732,7 @@ main .consultation-card > p,
 .stars i {
   width: 16px;
   height: 16px;
-  background: #b07d32;
+  background: #bff8ef;
   clip-path: polygon(50% 0, 64% 34%, 100% 38%, 73% 63%, 81% 100%, 50% 80%, 19% 100%, 27% 63%, 0 38%, 36% 34%);
 }
 .developmental-card .developmental-concerns a::before {
@@ -765,7 +762,7 @@ main .consultation-card > p,
 }
 @media (min-width: 741px) and (max-width: 950px) {
   .scene::after {
-    background: linear-gradient(90deg, var(--paper) 8%, #faf8f1f2 25%, transparent 58%);
+    background: linear-gradient(90deg, var(--paper) 8%, #f2fbfbf2 25%, transparent 58%);
   }
   .welcome-copy {
     width: 54%;

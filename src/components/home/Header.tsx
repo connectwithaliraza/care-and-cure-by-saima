@@ -24,7 +24,7 @@ export function Header({ site, medicalKits = [] }: Props) {
               strokeLinejoin="round"
             >
               <path d="M26 39C13 28 17 14 26 4c9 10 13 24 0 35ZM26 41C12 40 5 29 4 16c14 2 21 11 22 25Zm0 0c14-1 21-12 22-25-14 2-21 11-22 25Z" />
-              <path stroke="#b1854b" d="M4 36q22 22 44 0M26 16v10m-5-5h10" />
+              <path stroke="var(--teal)" d="M4 36q22 22 44 0M26 16v10m-5-5h10" />
             </svg>
             <span>
               <strong>{site.siteName.replace(' and ', ' & ')}</strong>
