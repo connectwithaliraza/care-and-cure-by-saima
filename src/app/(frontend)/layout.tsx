@@ -1,5 +1,6 @@
 import './styles.css'
 import './whatsapp-button.css'
+import './clinic.css'
 import type { Metadata } from 'next'
 import { getSiteData } from '@/lib/siteData'
 
