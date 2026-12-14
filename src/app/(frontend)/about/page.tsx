@@ -40,7 +40,7 @@ export default async function AboutPage() {
     <article className="content-page about-page">
       <div className="container"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Dr. Saima' }]} /></div>
       <header className="container about-page-hero">
-        <MediaImage media={portrait(about.image)} className="about-page-image" fallbackLabel="Dr. Saima Absar" />
+        {portrait(about.image) ? <MediaImage media={portrait(about.image)} className="about-page-image" fallbackLabel="Dr. Saima Absar" /> : <img className="about-page-image" src="/demo-assets/treatment-consultation.png" alt="Notes taken during a consultation"/>}
         <div><p className="eyebrow">About the doctor</p><h1>{about.pageTitle}</h1><p className="about-page-intro">{about.intro}</p><div className="about-focus-tags">{about.areasOfFocus?.map((item) => <span key={item.id || item.area}>{item.area}</span>)}</div><a className="button" href="#book-appointment">Book an appointment</a></div>
       </header>
 

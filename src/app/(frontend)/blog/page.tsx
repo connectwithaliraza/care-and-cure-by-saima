@@ -45,7 +45,7 @@ export default async function BlogPage() {
               {post.publishedAt ? <time dateTime={post.publishedAt}>{new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium' }).format(new Date(post.publishedAt))}</time> : null}
               <h2>{post.title}</h2>
               <p>{post.excerpt}</p>
-              <span className="text-link">Read article →</span>
+              <span className="text-link">Read article</span>
             </div>
           </a>
         </article>)}
