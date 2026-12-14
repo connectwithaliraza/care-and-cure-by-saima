@@ -28,3 +28,5 @@
 /* Keep every carousel slide visually consistent while exposing only one page-level H1. */
 .hero-copy .hero-heading{max-width:660px;margin:14px 0 22px;font-size:clamp(44px,6vw,72px);line-height:1.03;letter-spacing:-.045em}
 @media(max-width:600px){.hero-copy .hero-heading{font-size:42px}}
+
+h1.clinic-heading { margin: 0; padding: 1rem 5%; text-align: center; font-size: clamp(1.25rem, 2.3vw, 2rem); line-height: 1.25; }

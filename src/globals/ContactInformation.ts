@@ -1,3 +1,4 @@
+import { address } from '@/lib/clinic'
 import type { GlobalConfig } from 'payload'
 
 import { publicGlobalAccess } from '@/access/publicReadAuthenticatedWrite'
@@ -14,7 +15,7 @@ export const ContactInformation: GlobalConfig = {
       name: 'address',
       type: 'textarea',
       required: true,
-      defaultValue: '679 A F2, Phase 1, Johar Town, Lahore, Pakistan',
+      defaultValue: address,
     },
     { name: 'mapURL', label: 'Map URL', type: 'text' },
   ],

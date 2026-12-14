@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
+export const dynamic = 'force-dynamic'
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayload({ config })
   const site = await payload.findGlobal({ slug: 'site-settings' })
@@ -13,13 +15,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     payload.find({ collection: 'medical-kits', where: { and: [{ _status: { equals: 'published' } }, { active: { equals: true } }, { 'seo.noIndex': { not_equals: true } }] }, limit: 100, pagination: false }),
   ])
   return [
-    { url: base, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
-    { url: `${base}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: .9 },
-    { url: `${base}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: .8 },
+    { url: base, changeFrequency: 'weekly', priority: 1 },
+    { url: `${base}/about`, changeFrequency: 'monthly', priority: .9 },
+    { url: `${base}/blog`, changeFrequency: 'weekly', priority: .8 },
     ...topics.docs.filter((item) => !item.seo?.noIndex).map((item) => ({ url: `${base}/support/${item.slug}`, lastModified: item.updatedAt, changeFrequency: 'monthly' as const, priority: .8 })),
     ...pages.docs.map((item) => ({ url: `${base}/${item.slug}`, lastModified: item.updatedAt, changeFrequency: 'monthly' as const, priority: item.pageType === 'consultation' ? .9 : .5 })),
     ...posts.docs.map((item) => ({ url: `${base}/blog/${item.slug}`, lastModified: item.updatedAt, changeFrequency: 'monthly' as const, priority: .7 })),
-    { url: `${base}/medical-kits`, lastModified: new Date(), changeFrequency: 'weekly', priority: .8 },
+    { url: `${base}/medical-kits`, changeFrequency: 'weekly', priority: .8 },
     ...kits.docs.map((item) => ({ url: `${base}/medical-kits/${item.slug}`, lastModified: item.updatedAt, changeFrequency: 'weekly' as const, priority: .8 })),
   ]
 }

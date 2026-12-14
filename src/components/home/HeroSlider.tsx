@@ -40,7 +40,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             <div className="container hero-grid">
               <div className="hero-copy">
                 {slide.eyebrow ? <p className="eyebrow">{slide.eyebrow}</p> : null}
-                {index === 0 ? <h1>{slide.heading}</h1> : <h2 className="hero-heading">{slide.heading}</h2>}
+                <h2 className="hero-heading">{slide.heading}</h2>
                 <p>{slide.description}</p>
                 {slide.ctaLabel && slide.ctaLink ? <a className="button" href={slide.ctaLink} tabIndex={activeSlide === index ? 0 : -1}>{slide.ctaLabel}</a> : null}
               </div>

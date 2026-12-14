@@ -1,3 +1,4 @@
+import { updateAddress, clinicTitle, clinicDescription, publicLink } from '@/lib/clinic'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
@@ -24,14 +25,18 @@ export const getHomepageData = cache(async () => {
 
   return {
     site,
-    contact,
+    contact: { ...contact, address: updateAddress(contact.address) },
     social,
     timings,
     whatsapp,
     homepage,
-    seo,
+    seo: {
+      ...seo,
+      metaTitle: seo.metaTitle === 'Care and Cure | Dr. Saima Absar' ? clinicTitle : seo.metaTitle,
+      metaDescription: seo.metaDescription === 'Care and Cure is a homeopathic clinic led by Dr. Saima Absar in Johar Town, Lahore.' ? clinicDescription : seo.metaDescription,
+    },
     slides: slides.docs,
-    videos: videos.docs,
+    videos: videos.docs.filter(video => publicLink(video.url)),
     testimonials: testimonials.docs,
     posts: posts.docs,
     medicalKits: medicalKits.docs,

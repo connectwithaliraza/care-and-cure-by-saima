@@ -1,3 +1,4 @@
+import { clinicHours, clinicInstagram, address, experience, clinicTitle, clinicDescription } from '@/lib/clinic'
 import path from 'node:path'
 import { randomBytes } from 'node:crypto'
 
@@ -86,14 +87,14 @@ async function seed() {
       data: {
         phone: '+92 322 4853915',
         email: 'hello@careandcurebysaima.com',
-        address: '679 A F2, Phase 1, Johar Town, Lahore, Pakistan',
+        address,
       },
     }),
     payload.updateGlobal({
       slug: 'social-media',
       data: {
         facebookURL: 'https://www.facebook.com/',
-        instagramURL: 'https://www.instagram.com/',
+        instagramURL: clinicInstagram,
         youtubeURL: 'https://www.youtube.com/',
       },
     }),
@@ -101,7 +102,7 @@ async function seed() {
       slug: 'clinic-timings',
       data: {
         schedule: [
-          { days: 'Monday – Saturday', hours: '10:00 AM – 7:00 PM', closed: false },
+          { days: 'Monday – Saturday', hours: clinicHours, closed: false },
           { days: 'Sunday', hours: 'Closed', closed: true },
         ],
         appointmentNote: 'Appointments are recommended. Please call or message before visiting.',
@@ -121,8 +122,8 @@ async function seed() {
     payload.updateGlobal({
       slug: 'seo-defaults',
       data: {
-        metaTitle: 'Care and Cure | Dr. Saima Absar',
-        metaDescription: 'Care and Cure is a homeopathic clinic led by Dr. Saima Absar in Johar Town, Lahore.',
+        metaTitle: clinicTitle,
+        metaDescription: clinicDescription,
         shareImage: heroConsultation.id,
         noIndex: false,
       },
@@ -135,7 +136,7 @@ async function seed() {
         image: doctor.id,
         intro: 'Dr. Saima Absar welcomes patients and families to Care and Cure for attentive, individualised homeopathic consultations in Lahore and online.',
         biography: 'Dr. Saima Absar’s consultation approach begins with careful listening. She takes time to understand the concerns, routines, previous care and wellbeing goals that each patient or family wishes to discuss.\n\nAt Care and Cure, complementary support is presented responsibly. Patients are encouraged to continue appropriate medical treatment and to work with qualified medical, developmental, speech, occupational, behavioural and educational professionals where relevant.\n\nVideo consultations are available through WhatsApp or Google Meet, while physical consultations take place at the Care and Cure clinic in Johar Town, Lahore.',
-        qualifications: 'Qualifications and professional memberships must be verified and added before production launch.',
+        qualifications: experience,
         areasOfFocus: [
           { area: 'Individual homeopathic consultations' },
           { area: 'Family wellbeing conversations' },
@@ -146,7 +147,7 @@ async function seed() {
         ],
         keywords: 'Dr. Saima Absar, Care and Cure, homeopathic clinic Lahore, online consultation, Johar Town',
         mapHeading: 'Visit Care and Cure in Johar Town',
-        mapQuery: '679 A F2, Phase 1, Johar Town, Lahore, Pakistan',
+        mapQuery: address,
         seo: {
           title: 'About Dr. Saima Absar | Care and Cure',
           description: 'Learn about Dr. Saima Absar, her patient-centred consultation approach, areas of focus and Care and Cure clinic in Johar Town, Lahore.',
@@ -163,7 +164,7 @@ async function seed() {
           image: doctor.id,
           heading: 'Meet Dr. Saima Absar',
           text: 'Dr. Saima Absar offers attentive, patient-centred consultations that consider each person’s concerns, routines and overall wellbeing. Every consultation begins with careful listening and clear, responsible guidance.',
-          qualifications: 'Qualifications and professional memberships to be verified and added.',
+          qualifications: experience,
           ctaLabel: 'Read more about Dr. Saima',
           ctaLink: '/about',
           secondaryCTALabel: 'Book appointment',
@@ -372,7 +373,7 @@ async function seed() {
 
   const pages = [
     { title: 'Online Video Consultation', slug: 'online-consultation', type: 'consultation', summary: 'Book a remote consultation with Dr. Saima Absar using WhatsApp video or Google Meet from Pakistan or abroad.', content: 'Video consultations provide a convenient way to discuss concerns without travelling to Lahore. The clinic will confirm the appointment time, platform and information to prepare.\n\nAvailability, payment and delivery arrangements depend on the patient’s location. Products or medicines cannot be guaranteed for every country and are only discussed after consultation. Online consultations are not suitable for emergencies.', highlights: ['WhatsApp video call or Google Meet', 'Available for patients in Pakistan and internationally', 'Appointment time confirmed with your time zone', 'Delivery discussed only where legally and practically available'], cta: true },
-    { title: 'Physical Clinic Consultation in Lahore', slug: 'clinic-consultation-lahore', type: 'consultation', summary: 'Visit Care and Cure in Johar Town, Lahore for a face-to-face consultation with Dr. Saima Absar.', content: 'Physical consultations take place at Care and Cure, 679 A F2, Phase 1, Johar Town, Lahore. Booking ahead helps the clinic reserve enough time for a careful discussion.\n\nBring current medicines, relevant reports and details of existing medical or developmental care. Do not stop prescribed treatment without consulting the clinician responsible for your care.', highlights: ['Johar Town, Lahore clinic location', 'Private face-to-face discussion', 'Review of relevant previous reports', 'Appointment confirmation through WhatsApp'], cta: true },
+    { title: 'Physical Clinic Consultation in Lahore', slug: 'clinic-consultation-lahore', type: 'consultation', summary: 'Visit Care and Cure in Johar Town, Lahore for a face-to-face consultation with Dr. Saima Absar.', content: 'Physical consultations take place at Care and Cure, 47, J2 Block, Johar Town, near Expo Centre, Lahore. Booking ahead helps the clinic reserve enough time for a careful discussion.\n\nBring current medicines, relevant reports and details of existing medical or developmental care. Do not stop prescribed treatment without consulting the clinician responsible for your care.', highlights: ['Johar Town, Lahore clinic location', 'Private face-to-face discussion', 'Review of relevant previous reports', 'Appointment confirmation through WhatsApp'], cta: true },
     { title: 'Privacy Policy', slug: 'privacy-policy', type: 'legal', summary: 'How Care and Cure handles information submitted through this website and WhatsApp.', content: 'This demonstration privacy policy must be reviewed before launch. When a visitor submits an appointment, contact or medical-kit form, the name, WhatsApp number, location, consent choice and enquiry details are stored in the private Care and Cure patient-management database. The information is used to respond to the request and maintain an enquiry history. The prepared message then opens in WhatsApp, which processes messages according to its own terms and privacy policy.\n\nAccess to patient and enquiry records is restricted to authenticated clinic administrators. A production policy must state the lawful basis, retention period, correction and deletion process, database and backup safeguards, hosting location, third-party processors and a privacy contact.\n\nDo not send highly sensitive medical information through an unsecured channel. Production analytics, cookies and any additional tracking must also be documented before launch.', highlights: [], cta: false, noIndex: false },
     { title: 'Website Terms', slug: 'terms', type: 'legal', summary: 'Important terms for using the Care and Cure website and its general information.', content: 'This website provides general information and a way to request an appointment. Content does not create a doctor-patient relationship, provide a diagnosis or replace individual medical advice.\n\nService availability, fees, appointment times and delivery arrangements must be confirmed directly with the clinic. These demonstration terms require legal review before production launch.', highlights: [], cta: false, noIndex: false },
     { title: 'Medical Disclaimer', slug: 'medical-disclaimer', type: 'legal', summary: 'The health information on this website is educational and does not replace qualified medical care.', content: 'Homeopathy is not a cure for autism and should not replace evidence-based medical, developmental, speech, occupational, behavioural, psychological or educational support. Never stop prescribed medicine without speaking with the qualified clinician managing your care.\n\nThis website is not an emergency service. For severe symptoms, breathing difficulty, loss of consciousness, serious injury, immediate danger or another emergency, contact local emergency services without delay.', highlights: ['No cure claims', 'Continue evidence-based and prescribed care', 'Seek qualified assessment for persistent or worsening concerns', 'Use emergency services for urgent or life-threatening situations'], cta: false, noIndex: false },
@@ -458,7 +459,7 @@ async function seed() {
 
   const faqs = [
     ['How can I book an appointment?', 'Call or send a WhatsApp message to the clinic. The team will confirm an available time.', 'Appointments'],
-    ['Where is the clinic located?', 'Care and Cure is located at 679 A F2, Phase 1, Johar Town, Lahore, Pakistan.', 'Clinic'],
+    ['Where is the clinic located?', 'Care and Cure is located at 47, J2 Block, Johar Town, near Expo Centre, Lahore, Pakistan.', 'Clinic'],
     ['What should I bring to my consultation?', 'Bring a list of your concerns, current medicines, relevant reports and details of any ongoing medical care.', 'Appointments'],
     ['Does homeopathy replace medical treatment?', 'No. Do not stop prescribed treatment without speaking to the qualified clinician managing your care.', 'Responsible Care'],
     ['Can homeopathy cure autism?', 'No. Homeopathy is not a cure for autism. Families should continue evidence-based medical, developmental and educational support.', 'Responsible Care'],

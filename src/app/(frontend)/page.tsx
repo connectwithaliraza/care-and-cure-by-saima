@@ -1,3 +1,4 @@
+import { instagramProfile, credentials, portrait } from '@/lib/clinic'
 import type { Metadata } from 'next'
 
 import { Footer } from '@/components/home/Footer'
@@ -36,9 +37,10 @@ export default async function HomePage() {
   const data = await getHomepageData()
   const { homepage, whatsapp } = data
   const clinicJsonLd = {
+    sameAs: [instagramProfile(data.social.instagramURL)],
     '@context': 'https://schema.org', '@type': 'MedicalClinic', name: data.site.siteName,
     url: `https://${data.site.domain}`, telephone: data.contact.phone, email: data.contact.email,
-    address: { '@type': 'PostalAddress', streetAddress: '679 A F2, Phase 1, Johar Town', addressLocality: 'Lahore', addressCountry: 'PK' },
+    address: { '@type': 'PostalAddress', streetAddress: data.contact.address.replace(/, Lahore, Pakistan$/i, ''), addressLocality: 'Lahore', addressCountry: 'PK' },
     founder: { '@type': 'Person', name: data.site.doctorName },
     medicalSpecialty: 'Complementary and Alternative Medicine',
   }
@@ -47,16 +49,17 @@ export default async function HomePage() {
     <main id="top">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd).replace(/</g, '\\u003c') }} />
       <Header site={data.site} contact={data.contact} medicalKits={data.medicalKits} />
+      <h1 className="clinic-heading">Homeopathic Consultations in Lahore with Dr. Saima Absar</h1>
       <HeroSlider slides={data.slides} />
 
       <section className="section" id="about">
         <div className="container about-grid">
-          <MediaImage media={homepage.about?.image} className="about-image" fallbackLabel="Doctor portrait to be added" />
+          <MediaImage media={portrait(homepage.about?.image)} className="about-image" fallbackLabel="Dr. Saima Absar" />
           <div className="about-copy">
             <p className="eyebrow">About the doctor</p>
             <h2>{homepage.about?.heading}</h2>
             <p>{homepage.about?.text}</p>
-            {homepage.about?.qualifications ? <div className="qualification">{homepage.about.qualifications}</div> : null}
+            <div className="qualification">{credentials(homepage.about?.qualifications)}</div>
             <div className="about-actions">
               {homepage.about?.ctaLabel && homepage.about.ctaLink ? <a className="button" href={homepage.about.ctaLink}>{homepage.about.ctaLabel}</a> : null}
               {homepage.about?.secondaryCTALabel && homepage.about.secondaryCTALink ? <a className="button button-outline" href={homepage.about.secondaryCTALink}>{homepage.about.secondaryCTALabel}</a> : null}
@@ -66,6 +69,7 @@ export default async function HomePage() {
       </section>
 
       <ConsultationOptions
+        phone={data.contact.phone}
         settings={homepage.consultationOptions}
         whatsappNumber={whatsapp.number}
         whatsappMessage={whatsapp.prefilledMessage}
@@ -95,7 +99,7 @@ export default async function HomePage() {
                 <MediaImage media={video.thumbnail} className="card-image" fallbackLabel={`${video.platform} video`} />
                 <div className="card-body"><span className="tag">{video.platform}</span><h3>{video.title}</h3>{video.description ? <p>{video.description}</p> : null}<span className="text-link">Watch video →</span></div>
               </a>
-            )) : <EmptyCards message="YouTube and Instagram videos can be added from the CMS." />}
+            )) : <EmptyCards message="For now, explore the health articles below." />}
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { updateAddress } from '@/lib/clinic'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
@@ -14,5 +15,5 @@ export const getSiteData = cache(async () => {
     payload.findGlobal({ slug: 'seo-defaults', depth: 1 }),
     payload.find({ collection: 'medical-kits', where: { and: [{ active: { equals: true } }, { _status: { equals: 'published' } }] }, sort: 'order', limit: 6, depth: 0 }),
   ])
-  return { site, contact, social, timings, whatsapp, seo, medicalKits: medicalKits.docs }
+  return { site, contact: { ...contact, address: updateAddress(contact.address) }, social, timings, whatsapp, seo, medicalKits: medicalKits.docs }
 })

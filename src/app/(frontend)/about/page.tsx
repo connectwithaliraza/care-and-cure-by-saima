@@ -1,3 +1,4 @@
+import { updateAddress, credentials, portrait } from '@/lib/clinic'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 
@@ -25,11 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const [{ about, homepage }, data] = await Promise.all([getAboutData(), getSiteData()])
-  const mapQuery = about.mapQuery || data.contact.address
+  const mapQuery = updateAddress(about.mapQuery || data.contact.address)
   const mapURL = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Person', name: about.doctorName,
-    description: about.intro, image: typeof about.image === 'object' ? about.image?.url : undefined,
+    description: about.intro, image: portrait(about.image)?.url,
     worksFor: { '@type': 'MedicalClinic', name: data.site.siteName, url: `https://${data.site.domain}` },
     url: `https://${data.site.domain}/about`,
   }
@@ -39,13 +40,13 @@ export default async function AboutPage() {
     <article className="content-page about-page">
       <div className="container"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Dr. Saima' }]} /></div>
       <header className="container about-page-hero">
-        <MediaImage media={about.image} className="about-page-image" fallbackLabel="Dr. Saima Absar portrait" />
+        <MediaImage media={portrait(about.image)} className="about-page-image" fallbackLabel="Dr. Saima Absar" />
         <div><p className="eyebrow">About the doctor</p><h1>{about.pageTitle}</h1><p className="about-page-intro">{about.intro}</p><div className="about-focus-tags">{about.areasOfFocus?.map((item) => <span key={item.id || item.area}>{item.area}</span>)}</div><a className="button" href="#book-appointment">Book an appointment</a></div>
       </header>
 
       <section className="container about-story">
         <div className="prose"><p className="eyebrow">Meet {about.doctorName}</p>{about.biography.split(/\n\n+/).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-        <aside className="qualification-card"><p className="eyebrow">Qualifications</p><h2>Professional information</h2><p>{about.qualifications}</p><small>Only verified qualifications and memberships should be published here.</small></aside>
+        <aside className="qualification-card"><h2>Professional information</h2><p>{credentials(about.qualifications)}</p></aside>
       </section>
 
       <section className="container clinic-map-section">
@@ -55,7 +56,7 @@ export default async function AboutPage() {
     </article>
 
     <div id="book-appointment">
-      <ConsultationOptions settings={homepage.consultationOptions} whatsappNumber={data.whatsapp.number} whatsappMessage={data.whatsapp.prefilledMessage} address={data.contact.address} />
+      <ConsultationOptions phone={data.contact.phone} settings={homepage.consultationOptions} whatsappNumber={data.whatsapp.number} whatsappMessage={data.whatsapp.prefilledMessage} address={data.contact.address} />
     </div>
   </PageShell>
 }

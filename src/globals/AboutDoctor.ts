@@ -1,3 +1,4 @@
+import { address } from '@/lib/clinic'
 import type { GlobalConfig } from 'payload'
 
 import { publicGlobalAccess } from '@/access/publicReadAuthenticatedWrite'
@@ -21,7 +22,7 @@ export const AboutDoctor: GlobalConfig = {
     },
     { name: 'keywords', type: 'text', admin: { description: 'Internal editorial keywords. Search engines do not use a meta-keywords tag.' } },
     { name: 'mapHeading', type: 'text', defaultValue: 'Visit Care and Cure in Johar Town', maxLength: 100 },
-    { name: 'mapQuery', type: 'text', defaultValue: '679 A F2, Phase 1, Johar Town, Lahore, Pakistan', admin: { description: 'Address or place query used to create the embedded Google map.' } },
+    { name: 'mapQuery', type: 'text', defaultValue: address, admin: { description: 'Address or place query used to create the embedded Google map.' } },
     seoFields,
   ],
 }
