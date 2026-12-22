@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Award, CircleCheck } from 'lucide-react'
 
 import { Footer } from '@/components/home/Footer'
 import { Header } from '@/components/home/Header'
@@ -77,6 +78,14 @@ export default async function HomePage() {
     ['women', 'PCOS and menstrual health', 'Private consultations for menstrual concerns, PCOS-related symptoms and everyday women’s health.'],
     ['family', 'Fertility concerns', 'A confidential complementary consultation that does not replace fertility assessment or specialist care.'],
   ]
+  const consultationAreas = [
+    'Autism & ADHD concerns',
+    'Speech & child development',
+    "Women's health & PCOS",
+    'Hormonal & fertility concerns',
+    'Digestive & skin concerns',
+    'Behavioural & learning difficulties',
+  ]
   const faqFallback = [
     ['Where is the clinic located?', `The clinic is located at ${clinicAddress}.`],
     ['Are online consultations available?', 'Yes. Online video consultations are available for patients in Pakistan and abroad, subject to availability.'],
@@ -106,7 +115,44 @@ export default async function HomePage() {
 
     <section className="trust-strip" aria-label="Clinic information"><div className="home-container trust-grid"><div><LineIcon name="person"/><span><strong>5+ years</strong> of experience</span></div><div><LineIcon name="video"/><span>Online and physical consultations</span></div><div><LineIcon name="heart"/><span>Private consultations</span></div><div><LineIcon name="pin"/><span>Johar Town, Lahore</span></div></div></section>
 
-    <section className="home-section" id="about"><div className="home-container home-about-grid"><MediaImage media={consultationImage} className="home-about-image" fallbackLabel="Original consultation photograph required"/><div><HomeHeading eyebrow="Meet your consultant" title={homepage.about?.heading || 'Thoughtful, patient-centred consultations'}/><p className="home-lead">{homepage.about?.text || 'Dr. Saima Absar takes time to understand each person’s concerns, routines and health history before discussing complementary options.'}</p>{homepage.about?.qualifications ? <div className="home-qualification"><strong>Verified qualifications</strong><span>{homepage.about.qualifications}</span></div> : null}<p>Consultations are private, unhurried and designed to complement—not replace—appropriate medical diagnosis and evidence-based care.</p><a className="home-text-link" href="/about">Read more about Dr. Saima Absar</a></div></div></section>
+    <section className="home-section home-about-section" id="about">
+      <div className="home-container home-about-grid">
+        <MediaImage
+          media={consultationImage}
+          className="home-about-image"
+          fallbackLabel="Award ceremony photograph of Dr. Saima Absar"
+        />
+        <div className="home-about-content">
+          <header className="home-about-header">
+            <p className="home-about-label">Meet your consultant</p>
+            <h2>Meet Dr. Saima Absar</h2>
+            <p className="home-about-subtitle">Homeopathic Doctor in Johar Town, Lahore</p>
+          </header>
+
+          <p className="home-about-intro">
+            With over 5 years of experience, Dr. Saima Absar offers personalised homeopathic consultations for children, women and adults at Care &amp; Cure Homeopathic Clinic in Johar Town, Lahore.
+          </p>
+
+          <div className="home-about-areas">
+            <h3>Areas of Consultation</h3>
+            <ul>
+              {consultationAreas.map((area) => (
+                <li key={area}><CircleCheck aria-hidden="true" size={18} strokeWidth={1.9} /><span>{area}</span></li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="home-award-card" aria-label="Professional award recognition">
+            <Award aria-hidden="true" size={28} strokeWidth={1.8} />
+            <div><h3>Iconic Women CEO Award</h3><p>Professional recognition</p></div>
+          </aside>
+
+          <p className="home-about-closing">
+            Offering private, individualised consultations in Lahore and online worldwide, designed to complement appropriate medical and evidence-based care.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <section className="home-section home-section-tint" id="treatments"><div className="home-container"><HomeHeading eyebrow="Consultation areas" title="How we may support you" text="Discuss your concerns in a private consultation. No treatment or cure outcome is guaranteed."/><div className="service-grid">{services.map(([icon, title, description]) => <article className="service-card" key={title}><span className="home-icon-box"><LineIcon name={icon}/></span><h3>{title}</h3><p>{description}</p></article>)}<article className="service-card service-card-cta"><span className="home-icon-box"><LineIcon name="help"/></span><h3>Not sure where to start?</h3><p>Tell the clinic what you would like guidance about and ask which consultation may be appropriate.</p><WhatsAppLink number={waNumber} message={waMessage} placement="service-unsure" className="home-button home-button-whatsapp">Ask the clinic</WhatsAppLink></article></div></div></section>
 
