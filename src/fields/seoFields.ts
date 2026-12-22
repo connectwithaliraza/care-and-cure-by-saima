@@ -1,8 +1,9 @@
 import type { Field } from 'payload'
 
-export const seoFields: Field = {
-  name: 'seo',
-  label: 'Search & Social',
+export function createSEOFields(name = 'seo', label = 'Search & Social'): Field {
+  return {
+  name,
+  label,
   type: 'group',
   fields: [
     { name: 'title', type: 'text', maxLength: 60, admin: { description: 'Recommended: 50–60 characters.' } },
@@ -11,4 +12,7 @@ export const seoFields: Field = {
     { name: 'shareImage', type: 'upload', relationTo: 'media' },
     { name: 'noIndex', label: 'Hide from search engines', type: 'checkbox', defaultValue: false },
   ],
+  }
 }
+
+export const seoFields: Field = createSEOFields()

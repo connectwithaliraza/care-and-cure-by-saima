@@ -2,6 +2,8 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { seoFields } from '@/fields/seoFields'
+import { createEditorialFields } from '@/fields/editorialFields'
+import { createSlugRedirectHook } from '@/lib/redirects'
 
 export const BlogPosts: CollectionConfig = {
   slug: 'blog-posts',
@@ -13,6 +15,7 @@ export const BlogPosts: CollectionConfig = {
     delete: authenticated,
   },
   versions: { drafts: true },
+  hooks: { afterChange: [createSlugRedirectHook('/blog')] },
   defaultSort: '-publishedAt',
   fields: [
     { name: 'title', type: 'text', required: true },
@@ -22,6 +25,7 @@ export const BlogPosts: CollectionConfig = {
     { name: 'featuredImage', type: 'upload', relationTo: 'media' },
     { name: 'category', type: 'relationship', relationTo: 'blog-categories' },
     { name: 'publishedAt', type: 'date', admin: { date: { pickerAppearance: 'dayAndTime' } }, index: true },
+    createEditorialFields('blog_references'),
     seoFields,
   ],
 }

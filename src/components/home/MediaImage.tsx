@@ -16,5 +16,5 @@ export function MediaImage({ media, className = '', fallbackLabel = 'Image to be
     return <div className={`image-placeholder ${className}`} aria-label={fallbackLabel}><span>{fallbackLabel}</span></div>
   }
 
-  return <img src={src} alt={asset?.alt || fallbackLabel} className={className} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
+  return <img src={src} alt={asset?.alt || fallbackLabel} width={asset?.width || 1200} height={asset?.height || 800} className={className} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} />
 }

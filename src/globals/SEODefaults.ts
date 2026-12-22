@@ -2,6 +2,7 @@ import { clinicTitle, clinicDescription } from '@/lib/clinic'
 import type { GlobalConfig } from 'payload'
 
 import { publicGlobalAccess } from '@/access/publicReadAuthenticatedWrite'
+import { createSEOFields } from '@/fields/seoFields'
 
 export const SEODefaults: GlobalConfig = {
   slug: 'seo-defaults',
@@ -19,5 +20,8 @@ export const SEODefaults: GlobalConfig = {
     },
     { name: 'shareImage', type: 'upload', relationTo: 'media' },
     { name: 'noIndex', type: 'checkbox', defaultValue: false },
+    { name: 'homepageCanonicalURL', label: 'Homepage canonical URL', type: 'text', admin: { description: 'Leave empty to use the main website domain.' } },
+    createSEOFields('blogListingSEO', 'Blog Listing SEO'),
+    createSEOFields('medicalKitsListingSEO', 'Medical Kits Listing SEO'),
   ],
 }

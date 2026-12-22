@@ -1,5 +1,5 @@
 import type { WhatsappSetting } from '@/payload-types'
-import { GeneralInquiryForm } from './GeneralInquiryForm'
+import { WhatsAppLink } from './WhatsAppLink'
 
 export function getWhatsAppURL(settings: WhatsappSetting) {
   const number = settings.number.replace(/\D/g, '')
@@ -8,12 +8,5 @@ export function getWhatsAppURL(settings: WhatsappSetting) {
 
 export function WhatsAppButton({ settings }: { settings: WhatsappSetting }) {
   if (!settings.enabled) return null
-  return <GeneralInquiryForm
-    clinicWhatsApp={settings.number}
-    buttonLabel={settings.buttonLabel}
-    buttonColor={settings.buttonColor}
-    buttonTextColor={settings.buttonTextColor}
-    introMessage={settings.prefilledMessage}
-    floating
-  />
+  return <WhatsAppLink number={settings.number} message={settings.prefilledMessage || ''} placement="floating" className="whatsapp-float-home"><span className="sr-only">{settings.buttonLabel || 'Chat on WhatsApp'}</span></WhatsAppLink>
 }

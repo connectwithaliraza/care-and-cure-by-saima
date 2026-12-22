@@ -7,6 +7,7 @@ import { ConsultationOptions } from '@/components/home/ConsultationOptions'
 import { MediaImage } from '@/components/home/MediaImage'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { PageShell } from '@/components/site/PageShell'
+import { EditorialTrust, getEditorialPersonName } from '@/components/site/EditorialTrust'
 import { createMetadata } from '@/lib/seo'
 import { getSiteData } from '@/lib/siteData'
 
@@ -33,6 +34,9 @@ export default async function AboutPage() {
     description: about.intro, image: portrait(about.image)?.url,
     worksFor: { '@type': 'MedicalClinic', name: data.site.siteName, url: `https://${data.site.domain}` },
     url: `https://${data.site.domain}/about`,
+    author: getEditorialPersonName(about.editorial?.author) ? { '@type': 'Person', name: getEditorialPersonName(about.editorial?.author) } : undefined,
+    reviewedBy: getEditorialPersonName(about.editorial?.reviewer) ? { '@type': 'Person', name: getEditorialPersonName(about.editorial?.reviewer) } : undefined,
+    dateModified: about.editorial?.reviewDate || about.updatedAt,
   }
 
   return <PageShell {...data}>
@@ -53,6 +57,7 @@ export default async function AboutPage() {
         <div><p className="eyebrow">Clinic location</p><h2>{about.mapHeading}</h2><p>{data.contact.address}</p><p><a href={`tel:${data.contact.phone}`}>{data.contact.phone}</a>{data.contact.email ? <> · <a href={`mailto:${data.contact.email}`}>{data.contact.email}</a></> : null}</p><a className="button button-outline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`} target="_blank" rel="noreferrer">Open in Google Maps</a></div>
         <iframe className="clinic-map" src={mapURL} title={`Map showing ${data.site.siteName}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       </section>
+      <EditorialTrust editorial={about.editorial} />
     </article>
 
     <div id="book-appointment">

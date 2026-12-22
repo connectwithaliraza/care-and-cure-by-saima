@@ -5,21 +5,16 @@ import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { MediaImage } from '@/components/home/MediaImage'
 import { PageShell } from '@/components/site/PageShell'
 import { getSiteData } from '@/lib/siteData'
+import { createMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { site } = await getSiteData()
-  const url = `https://${site.domain}/blog`
-  return {
-    title: 'Health Information',
+  const { site, seo } = await getSiteData()
+  return createMetadata(seo.blogListingSEO, {
+    title: `Health Information | ${site.siteName}`,
     description: 'Read health and wellbeing information from Care and Cure by Dr. Saima Absar.',
-    alternates: { canonical: url },
-    openGraph: {
-      title: `Health Information | ${site.siteName}`,
-      description: 'Read health and wellbeing information from Care and Cure.',
-      url,
-      type: 'website',
-    },
-  }
+    path: '/blog',
+    domain: site.domain,
+  })
 }
 
 export default async function BlogPage() {

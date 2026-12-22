@@ -89,6 +89,8 @@ export interface Config {
     'treatment-plans': TreatmentPlan;
     'patient-medicines': PatientMedicine;
     'patient-payments': PatientPayment;
+    'content-people': ContentPerson;
+    redirects: Redirect;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -118,6 +120,8 @@ export interface Config {
     'treatment-plans': TreatmentPlansSelect<false> | TreatmentPlansSelect<true>;
     'patient-medicines': PatientMedicinesSelect<false> | PatientMedicinesSelect<true>;
     'patient-payments': PatientPaymentsSelect<false> | PatientPaymentsSelect<true>;
+    'content-people': ContentPeopleSelect<false> | ContentPeopleSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -311,6 +315,7 @@ export interface BlogPost {
   featuredImage?: (number | null) | Media;
   category?: (number | null) | BlogCategory;
   publishedAt?: string | null;
+  editorial?: EditorialInformation;
   seo?: {
     /**
      * Recommended: 50–60 characters.
@@ -377,6 +382,7 @@ export interface SupportTopic {
   whenToSeekCare: string;
   featuredImage?: (number | null) | Media;
   order?: number | null;
+  editorial?: EditorialInformation;
   seo?: {
     /**
      * Recommended: 50–60 characters.
@@ -412,6 +418,7 @@ export interface Page {
       }[]
     | null;
   showAppointmentCTA?: boolean | null;
+  editorial?: EditorialInformation;
   seo?: {
     /**
      * Recommended: 50–60 characters.
@@ -453,6 +460,7 @@ export interface MedicalKit {
   featured: boolean;
   active: boolean;
   order: number;
+  editorial?: EditorialInformation;
   seo?: {
     /**
      * Recommended: 50–60 characters.
@@ -666,6 +674,44 @@ export interface PayloadKv {
     | boolean
     | null;
 }
+export interface ContentPerson {
+  id: number;
+  fullName: string;
+  slug: string;
+  professionalRole: string;
+  qualifications?: string | null;
+  biography?: string | null;
+  profileImage?: (number | null) | Media;
+  profilePageEnabled?: boolean | null;
+  active: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+export interface Redirect {
+  id: number;
+  fromPath: string;
+  toPath: string;
+  redirectType: 'permanent' | 'temporary';
+  active: boolean;
+  reason?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+export interface EditorialInformation {
+  author?: (number | null) | ContentPerson;
+  reviewer?: (number | null) | ContentPerson;
+  reviewDate?: string | null;
+  references?:
+    | {
+        sourceTitle: string;
+        publisher: string;
+        sourceURL: string;
+        publicationDate?: string | null;
+        accessedDate?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+}
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
@@ -826,6 +872,42 @@ export interface UsersSelect<T extends boolean = true> {
         expiresAt?: T;
       };
 }
+export interface ContentPeopleSelect<T extends boolean = true> {
+  fullName?: T;
+  slug?: T;
+  professionalRole?: T;
+  qualifications?: T;
+  biography?: T;
+  profileImage?: T;
+  profilePageEnabled?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+export interface RedirectsSelect<T extends boolean = true> {
+  fromPath?: T;
+  toPath?: T;
+  redirectType?: T;
+  active?: T;
+  reason?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+export interface EditorialInformationSelect<T extends boolean = true> {
+  author?: T;
+  reviewer?: T;
+  reviewDate?: T;
+  references?:
+    | T
+    | {
+        sourceTitle?: T;
+        publisher?: T;
+        sourceURL?: T;
+        publicationDate?: T;
+        accessedDate?: T;
+        id?: T;
+      };
+}
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
@@ -926,6 +1008,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
   featuredImage?: T;
   category?: T;
   publishedAt?: T;
+  editorial?: T | EditorialInformationSelect<T>;
   seo?:
     | T
     | {
@@ -985,6 +1068,7 @@ export interface SupportTopicsSelect<T extends boolean = true> {
   whenToSeekCare?: T;
   featuredImage?: T;
   order?: T;
+  editorial?: T | EditorialInformationSelect<T>;
   seo?:
     | T
     | {
@@ -1015,6 +1099,7 @@ export interface PagesSelect<T extends boolean = true> {
         id?: T;
       };
   showAppointmentCTA?: T;
+  editorial?: T | EditorialInformationSelect<T>;
   seo?:
     | T
     | {
@@ -1050,6 +1135,7 @@ export interface MedicalKitsSelect<T extends boolean = true> {
   featured?: T;
   active?: T;
   order?: T;
+  editorial?: T | EditorialInformationSelect<T>;
   seo?:
     | T
     | {
@@ -1416,6 +1502,21 @@ export interface SeoDefault {
   metaDescription: string;
   shareImage?: (number | null) | Media;
   noIndex?: boolean | null;
+  homepageCanonicalURL?: string | null;
+  blogListingSEO?: {
+    title?: string | null;
+    description?: string | null;
+    canonicalURL?: string | null;
+    shareImage?: (number | null) | Media;
+    noIndex?: boolean | null;
+  };
+  medicalKitsListingSEO?: {
+    title?: string | null;
+    description?: string | null;
+    canonicalURL?: string | null;
+    shareImage?: (number | null) | Media;
+    noIndex?: boolean | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1449,6 +1550,7 @@ export interface AboutDoctor {
    * Address or place query used to create the embedded Google map.
    */
   mapQuery?: string | null;
+  editorial?: EditorialInformation;
   seo?: {
     /**
      * Recommended: 50–60 characters.
@@ -1625,6 +1727,13 @@ export interface SeoDefaultsSelect<T extends boolean = true> {
   metaDescription?: T;
   shareImage?: T;
   noIndex?: T;
+  homepageCanonicalURL?: T;
+  blogListingSEO?:
+    | T
+    | { title?: T; description?: T; canonicalURL?: T; shareImage?: T; noIndex?: T };
+  medicalKitsListingSEO?:
+    | T
+    | { title?: T; description?: T; canonicalURL?: T; shareImage?: T; noIndex?: T };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1649,6 +1758,7 @@ export interface AboutDoctorSelect<T extends boolean = true> {
   keywords?: T;
   mapHeading?: T;
   mapQuery?: T;
+  editorial?: T | EditorialInformationSelect<T>;
   seo?:
     | T
     | {

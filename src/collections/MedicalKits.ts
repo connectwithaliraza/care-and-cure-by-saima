@@ -2,6 +2,8 @@ import type { CollectionConfig, Where } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { seoFields } from '@/fields/seoFields'
+import { createEditorialFields } from '@/fields/editorialFields'
+import { createSlugRedirectHook } from '@/lib/redirects'
 
 export const MedicalKits: CollectionConfig = {
   slug: 'medical-kits',
@@ -14,6 +16,7 @@ export const MedicalKits: CollectionConfig = {
     delete: authenticated,
   },
   versions: { drafts: true },
+  hooks: { afterChange: [createSlugRedirectHook('/medical-kits')] },
   defaultSort: 'order',
   fields: [
     { name: 'title', type: 'text', required: true, maxLength: 80 },
@@ -31,6 +34,7 @@ export const MedicalKits: CollectionConfig = {
     { name: 'featured', type: 'checkbox', required: true, defaultValue: false, index: true },
     { name: 'active', type: 'checkbox', required: true, defaultValue: true, index: true },
     { name: 'order', type: 'number', required: true, defaultValue: 0, index: true },
+    createEditorialFields('kit_references'),
     seoFields,
   ],
 }

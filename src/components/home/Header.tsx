@@ -1,15 +1,16 @@
 import type { ContactInformation, MedicalKit, SiteSetting } from '@/payload-types'
+import { WhatsAppLink } from './WhatsAppLink'
 
-type Props = { site: SiteSetting; contact: ContactInformation; medicalKits?: MedicalKit[] }
+type Props = { site: SiteSetting; contact: ContactInformation; medicalKits?: MedicalKit[]; whatsappNumber?: string; whatsappMessage?: string }
 
-export function Header({ site, contact, medicalKits = [] }: Props) {
+export function Header({ site, contact, medicalKits = [], whatsappNumber = '+923224853915', whatsappMessage = '' }: Props) {
   return (
     <>
       <div className="topbar">
         <div className="container topbar-inner">
-          <a href={`tel:${contact.phone}`}>{contact.phone}</a>
-          {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : null}
-          <span>{contact.address}</span>
+          <span>47 J2 Block, Johar Town, Lahore, near Expo Center Gate 2</span>
+          <span>Monday–Saturday, 11 AM–9 PM</span>
+          <a href={`tel:${(contact.phone || '+923224853915').replace(/[^\d+]/g, '')}`}>{contact.phone || '+92 322 4853915'}</a>
         </div>
       </div>
       <header className="site-header">
@@ -30,14 +31,15 @@ export function Header({ site, contact, medicalKits = [] }: Props) {
             </div>
             <a href="/#videos">Videos</a>
             <a href="/blog">Blog</a>
-            <a href="/#appointments" className="button button-small">Book appointment</a>
+            <WhatsAppLink number={whatsappNumber} message={whatsappMessage} placement="header" className="home-button home-button-whatsapp home-button-small">WhatsApp</WhatsAppLink>
           </nav>
           <details className="mobile-nav">
             <summary aria-label="Open navigation">Menu</summary>
             <nav>
               <a href="/about">About</a><a href="/#treatments">Treatments</a><a href="/#videos">Videos</a>
               <a href="/medical-kits">Medical kits</a>{medicalKits.map((kit) => <a className="mobile-sub-link" href={`/medical-kits/${kit.slug}`} key={kit.id}>{kit.title}</a>)}
-              <a href="/blog">Blog</a><a href="/#appointments">Book appointment</a><a href="/#contact">Contact</a>
+              <a href="/blog">Blog</a><a href="/#contact">Contact</a>
+              <WhatsAppLink number={whatsappNumber} message={whatsappMessage} placement="mobile-menu" className="home-button home-button-whatsapp">Chat on WhatsApp</WhatsAppLink>
             </nav>
           </details>
         </div>

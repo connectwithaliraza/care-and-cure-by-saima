@@ -1,7 +1,12 @@
 import './styles.css'
 import './whatsapp-button.css'
+import './editorial-trust.css'
+import './homepage.css'
 import type { Metadata } from 'next'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import { getSiteData } from '@/lib/siteData'
+
+const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-plus-jakarta' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site, seo } = await getSiteData()
@@ -20,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function FrontendLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+      <body className={plusJakartaSans.variable} suppressHydrationWarning>{children}</body>
     </html>
   )
 }

@@ -5,10 +5,16 @@ import { MediaImage } from '@/components/home/MediaImage'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { PageShell } from '@/components/site/PageShell'
 import { getSiteData } from '@/lib/siteData'
+import { createMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { site } = await getSiteData(); const url = `https://${site.domain}/medical-kits`
-  return { title: { absolute: `Medical Kits | ${site.siteName}` }, description: 'Browse Care and Cure medical kits and contact the clinic to confirm suitability, availability and delivery.', alternates: { canonical: url }, openGraph: { title: `Medical Kits | ${site.siteName}`, description: 'Browse available Care and Cure medical kits.', url } }
+  const { site, seo } = await getSiteData()
+  return createMetadata(seo.medicalKitsListingSEO, {
+    title: `Medical Kits | ${site.siteName}`,
+    description: 'Browse Care and Cure medical kits and contact the clinic to confirm suitability, availability and delivery.',
+    path: '/medical-kits',
+    domain: site.domain,
+  })
 }
 
 export default async function MedicalKitsPage() {

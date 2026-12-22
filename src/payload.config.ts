@@ -23,6 +23,8 @@ import { ConsultationRecords } from '@/collections/ConsultationRecords'
 import { TreatmentPlans } from '@/collections/TreatmentPlans'
 import { PatientMedicines } from '@/collections/PatientMedicines'
 import { PatientPayments } from '@/collections/PatientPayments'
+import { ContentPeople } from '@/collections/ContentPeople'
+import { Redirects } from '@/collections/Redirects'
 import { ClinicTimings } from '@/globals/ClinicTimings'
 import { ContactInformation } from '@/globals/ContactInformation'
 import { HomepageSettings } from '@/globals/HomepageSettings'
@@ -69,6 +71,8 @@ export default buildConfig({
     TreatmentPlans,
     PatientMedicines,
     PatientPayments,
+    ContentPeople,
+    Redirects,
   ],
   globals: [
     SiteSettings,

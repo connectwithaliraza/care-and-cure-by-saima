@@ -2,6 +2,8 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '@/access/authenticated'
 import { seoFields } from '@/fields/seoFields'
+import { createEditorialFields } from '@/fields/editorialFields'
+import { createSlugRedirectHook } from '@/lib/redirects'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -13,6 +15,7 @@ export const Pages: CollectionConfig = {
     delete: authenticated,
   },
   versions: { drafts: true },
+  hooks: { afterChange: [createSlugRedirectHook('/')] },
   fields: [
     { name: 'title', type: 'text', required: true, maxLength: 90 },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },
@@ -27,6 +30,7 @@ export const Pages: CollectionConfig = {
       fields: [{ name: 'highlight', type: 'text', required: true, maxLength: 180 }],
     },
     { name: 'showAppointmentCTA', type: 'checkbox', defaultValue: false },
+    createEditorialFields('page_references'),
     seoFields,
   ],
 }
