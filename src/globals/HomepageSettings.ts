@@ -37,6 +37,34 @@ export const HomepageSettings: GlobalConfig = {
   access: publicGlobalAccess,
   fields: [
     {
+      name: 'hero',
+      label: 'Hero Section',
+      type: 'group',
+      fields: [
+        { name: 'image', label: 'Hero image', type: 'upload', relationTo: 'media' },
+        { name: 'eyebrow', label: 'Small introductory label', type: 'text', required: true, defaultValue: 'Care and Cure by Dr. Saima Absar', maxLength: 80 },
+        { name: 'heading', type: 'text', required: true, defaultValue: 'Homeopathic Doctor in Johar Town, Lahore', maxLength: 100 },
+        {
+          name: 'description',
+          type: 'textarea',
+          required: true,
+          defaultValue: 'Consult Dr. Saima Absar for considerate, private complementary homeopathic consultations—available online and at the Johar Town clinic.',
+          maxLength: 260,
+        },
+        { name: 'whatsappButtonLabel', label: 'WhatsApp button label', type: 'text', required: true, defaultValue: 'Chat on WhatsApp', maxLength: 40 },
+        { name: 'callButtonLabel', label: 'Call button label', type: 'text', required: true, defaultValue: 'Call Clinic', maxLength: 40 },
+        {
+          name: 'disclaimer',
+          type: 'textarea',
+          required: true,
+          defaultValue: 'For emergencies, contact an appropriate emergency medical service. Homeopathy does not replace necessary medical care.',
+          maxLength: 260,
+        },
+        { name: 'doctorName', label: 'Image overlay name', type: 'text', required: true, defaultValue: 'Dr. Saima Absar', maxLength: 80 },
+        { name: 'experienceLabel', label: 'Image overlay experience', type: 'text', required: true, defaultValue: '5+ years of experience', maxLength: 80 },
+      ],
+    },
+    {
       name: 'about',
       type: 'group',
       fields: [

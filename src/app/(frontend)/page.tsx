@@ -14,8 +14,6 @@ import type { Media } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
 
-const clinicPhone = '+923224853915'
-const clinicAddress = '47 J2 Block, Johar Town, Lahore, near Expo Center Gate 2'
 const defaultMessage = 'Assalam-o-Alaikum, I would like to know more about consultation fees and availability with Dr. Saima Absar.'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -70,9 +68,12 @@ function galleryCategory(category: string | null | undefined) {
 export default async function HomePage() {
   const data = await getHomepageData()
   const { homepage, whatsapp } = data
-  const waNumber = clinicPhone
-  const waMessage = defaultMessage
-  const doctorImage = approvedOriginalMedia(homepage.about?.image)
+  const hero = homepage.hero
+  const clinicPhone = data.contact.phone
+  const clinicAddress = data.contact.address
+  const waNumber = whatsapp.number || clinicPhone
+  const waMessage = whatsapp.prefilledMessage || defaultMessage
+  const doctorImage = approvedOriginalMedia(hero.image) || approvedOriginalMedia(homepage.about?.image)
   const aboutGallery = data.gallery.filter(
     (item) => ['award', 'awards'].includes(galleryCategory(item.category) || '') && approvedOriginalMedia(item.image),
   )
@@ -119,8 +120,8 @@ export default async function HomePage() {
     <Header site={data.site} contact={data.contact} medicalKits={data.medicalKits} whatsappNumber={waNumber} whatsappMessage={waMessage} />
 
     <section className="home-hero"><div className="home-container home-hero-grid">
-      <div className="home-hero-copy"><p className="home-eyebrow">Care and Cure by Dr. Saima Absar</p><h1>Homeopathic Doctor in Johar Town, Lahore</h1><p>Consult Dr. Saima Absar for considerate, private complementary homeopathic consultations—available online and at the Johar Town clinic.</p><div className="home-actions"><WhatsAppLink number={waNumber} message={waMessage} placement="hero">Chat on WhatsApp</WhatsAppLink><TrackedLink href={`tel:${clinicPhone}`} event="phone_call_click" placement="hero" className="home-button home-button-call"><PhoneIcon/>Call Clinic</TrackedLink></div><p className="home-support-note">For emergencies, contact an appropriate emergency medical service. Homeopathy does not replace necessary medical care.</p></div>
-      <div className="home-hero-media"><MediaImage media={doctorImage} priority className="home-hero-image" fallbackLabel="Original photograph of Dr. Saima Absar required"/><div className="doctor-overlay"><strong>Dr. Saima Absar</strong><span>5+ years of experience</span></div></div>
+      <div className="home-hero-copy"><p className="home-eyebrow">{hero.eyebrow}</p><h1>{hero.heading}</h1><p>{hero.description}</p><div className="home-actions"><WhatsAppLink number={waNumber} message={waMessage} placement="hero">{hero.whatsappButtonLabel}</WhatsAppLink><TrackedLink href={`tel:${clinicPhone}`} event="phone_call_click" placement="hero" className="home-button home-button-call"><PhoneIcon/>{hero.callButtonLabel}</TrackedLink></div><p className="home-support-note">{hero.disclaimer}</p></div>
+      <div className="home-hero-media"><MediaImage media={doctorImage} priority className="home-hero-image" fallbackLabel="Original photograph of Dr. Saima Absar required"/><div className="doctor-overlay"><strong>{hero.doctorName}</strong><span>{hero.experienceLabel}</span></div></div>
     </div></section>
 
     <section className="trust-strip" aria-label="Clinic information"><div className="home-container trust-grid"><div><LineIcon name="person"/><span><strong>5+ years</strong> of experience</span></div><div><LineIcon name="video"/><span>Online and physical consultations</span></div><div><LineIcon name="heart"/><span>Private consultations</span></div><div><LineIcon name="pin"/><span>Johar Town, Lahore</span></div></div></section>

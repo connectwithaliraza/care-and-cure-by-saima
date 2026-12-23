@@ -1436,6 +1436,17 @@ export interface WhatsappSetting {
  */
 export interface HomepageSetting {
   id: number;
+  hero: {
+    image?: (number | null) | Media;
+    eyebrow: string;
+    heading: string;
+    description: string;
+    whatsappButtonLabel: string;
+    callButtonLabel: string;
+    disclaimer: string;
+    doctorName: string;
+    experienceLabel: string;
+  };
   about: {
     image?: (number | null) | Media;
     heading: string;
@@ -1645,6 +1656,19 @@ export interface WhatsappSettingsSelect<T extends boolean = true> {
  * via the `definition` "homepage-settings_select".
  */
 export interface HomepageSettingsSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        image?: T;
+        eyebrow?: T;
+        heading?: T;
+        description?: T;
+        whatsappButtonLabel?: T;
+        callButtonLabel?: T;
+        disclaimer?: T;
+        doctorName?: T;
+        experienceLabel?: T;
+      };
   about?:
     | T
     | {
