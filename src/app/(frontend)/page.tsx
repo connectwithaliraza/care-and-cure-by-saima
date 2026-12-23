@@ -3,6 +3,8 @@ import { Award, CircleCheck } from 'lucide-react'
 
 import { Footer } from '@/components/home/Footer'
 import { Header } from '@/components/home/Header'
+import { AboutImageSlider } from '@/components/home/AboutImageSlider'
+import { ClinicPhotoGallery } from '@/components/home/ClinicPhotoGallery'
 import { MediaImage } from '@/components/home/MediaImage'
 import { WhatsAppButton } from '@/components/home/WhatsAppButton'
 import { PhoneIcon, TrackedLink, WhatsAppLink } from '@/components/home/WhatsAppLink'
@@ -67,8 +69,8 @@ export default async function HomePage() {
   const waNumber = clinicPhone
   const waMessage = defaultMessage
   const doctorImage = approvedOriginalMedia(homepage.about?.image)
-  const consultationImage = approvedOriginalMedia(data.gallery[0]?.image)
-  const clinicImage = approvedOriginalMedia(data.gallery[1]?.image || data.gallery[0]?.image)
+  const aboutGallery = data.gallery.filter((item) => approvedOriginalMedia(item.image))
+  const clinicGallery = data.gallery.slice(0, 3)
   const mapsURL = data.contact.mapURL || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicAddress)}`
   const concerns = homepage.developmentalSupport?.concerns || []
   const services: [IconName, string, string][] = [
@@ -117,11 +119,7 @@ export default async function HomePage() {
 
     <section className="home-section home-about-section" id="about">
       <div className="home-container home-about-grid">
-        <MediaImage
-          media={consultationImage}
-          className="home-about-image"
-          fallbackLabel="Award ceremony photograph of Dr. Saima Absar"
-        />
+        <AboutImageSlider items={aboutGallery} />
         <div className="home-about-content">
           <header className="home-about-header">
             <p className="home-about-label">Meet your consultant</p>
@@ -162,7 +160,20 @@ export default async function HomePage() {
 
     {concerns.length ? <section className="home-section home-compact-section"><div className="home-container"><HomeHeading title="Other concerns you may discuss"/><div className="concern-tags">{concerns.map((item) => item.url ? <a href={item.url} key={item.id || item.concern}>{item.concern}</a> : <span key={item.id || item.concern}>{item.concern}</span>)}</div></div></section> : null}
 
-    <section className="home-section home-clinic-section"><div className="home-container home-clinic-grid"><MediaImage media={clinicImage} className="home-clinic-image" fallbackLabel="Original Care and Cure clinic photograph required"/><div><HomeHeading eyebrow="Visit the clinic" title="Care and Cure in Johar Town"/><div className="clinic-detail"><LineIcon name="pin"/><span><strong>Address</strong>{clinicAddress}</span></div><div className="clinic-detail"><LineIcon name="calendar"/><span><strong>Opening hours</strong>Monday to Saturday, 11 AM to 9 PM</span></div><div className="home-actions"><TrackedLink href={mapsURL} event="directions_click" placement="clinic" className="home-button home-button-primary">Get Directions</TrackedLink><WhatsAppLink number={waNumber} message={waMessage} placement="clinic">WhatsApp</WhatsAppLink></div></div></div></section>
+    <section className="home-section home-clinic-section">
+      <div className="home-container">
+        <HomeHeading eyebrow="Visit the clinic" title="Visit Care and Cure in Johar Town" />
+        <ClinicPhotoGallery
+          items={clinicGallery}
+          address={clinicAddress}
+          hours="Monday to Saturday, 11 AM to 9 PM"
+          directionsURL={mapsURL}
+          whatsappNumber={waNumber}
+          whatsappMessage={`${waMessage} I would like to book a clinic visit.`}
+        />
+        {!clinicGallery.length ? <p className="clinic-gallery-empty">Add active, original clinic photographs in the Gallery section of the CMS.</p> : null}
+      </div>
+    </section>
 
     <section className="home-section home-section-tint" id="videos"><div className="home-container"><HomeHeading eyebrow="From Dr. Saima" title={homepage.videosHeading || 'Helpful videos'}/><div className="home-card-grid video-grid">{approvedVideos.length ? approvedVideos.map((video) => <a className="home-media-card" href={video.url} target="_blank" rel="noreferrer" key={video.id}><div className="video-thumb"><MediaImage media={video.thumbnail} className="home-card-image" fallbackLabel={`${video.title} video thumbnail`}/><span aria-hidden="true">▶</span></div><div><small>{video.platform}</small><h3>{video.title}</h3>{video.description ? <p>{video.description}</p> : null}</div></a>) : <p className="home-empty">Four original Dr. Saima video thumbnails are required in the CMS. Demo thumbnails are intentionally not displayed.</p>}</div></div></section>
 
