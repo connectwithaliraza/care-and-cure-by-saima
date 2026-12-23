@@ -4,6 +4,7 @@ import './editorial-trust.css'
 import './homepage.css'
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
+import Script from 'next/script'
 import { getSiteData } from '@/lib/siteData'
 
 const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-plus-jakarta' })
@@ -18,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: site.siteName,
     creator: site.doctorName,
     publisher: site.siteName,
+    verification: { google: 'qefrxV16lj_ZY5CwjfVXBhYKKR0jirvLIPBPpyTm5d4' },
     formatDetection: { email: false, address: false, telephone: false },
   }
 }
@@ -25,6 +27,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function FrontendLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-T4GJR9CV" strategy="afterInteractive" />
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-WCDTDXLP" strategy="afterInteractive" />
+        <Script id="google-tag-manager-data-layer" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+      </head>
       <body className={plusJakartaSans.variable} suppressHydrationWarning>{children}</body>
     </html>
   )
