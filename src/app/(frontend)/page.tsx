@@ -63,14 +63,22 @@ function approvedOriginalMedia(media: number | Media | null | undefined) {
   return /placeholder|demo-assets|hero-clinic-interior|gallery-consultation|treatment-consultation|video-thumbnail/i.test(assetName) ? undefined : media
 }
 
+function galleryCategory(category: string | null | undefined) {
+  return category?.trim().toLowerCase()
+}
+
 export default async function HomePage() {
   const data = await getHomepageData()
   const { homepage, whatsapp } = data
   const waNumber = clinicPhone
   const waMessage = defaultMessage
   const doctorImage = approvedOriginalMedia(homepage.about?.image)
-  const aboutGallery = data.gallery.filter((item) => approvedOriginalMedia(item.image))
-  const clinicGallery = data.gallery.slice(0, 3)
+  const aboutGallery = data.gallery.filter(
+    (item) => ['award', 'awards'].includes(galleryCategory(item.category) || '') && approvedOriginalMedia(item.image),
+  )
+  const clinicGallery = data.gallery
+    .filter((item) => galleryCategory(item.category) === 'clinic' && approvedOriginalMedia(item.image))
+    .slice(0, 3)
   const mapsURL = data.contact.mapURL || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicAddress)}`
   const concerns = homepage.developmentalSupport?.concerns || []
   const services: [IconName, string, string][] = [

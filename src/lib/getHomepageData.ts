@@ -22,7 +22,7 @@ export const getHomepageData = cache(async () => {
       payload.find({ collection: 'blog-posts', where: { _status: { equals: 'published' } }, sort: '-publishedAt', limit: 3, depth: 1 }),
       payload.find({ collection: 'medical-kits', where: { and: [{ active: { equals: true } }, { _status: { equals: 'published' } }] }, sort: 'order', limit: 6, depth: 0 }),
       payload.find({ collection: 'faqs', where: { active: { equals: true } }, sort: 'order', limit: 10 }),
-      payload.find({ collection: 'gallery', where: { active: { equals: true } }, sort: 'order', limit: 4, depth: 1 }),
+      payload.find({ collection: 'gallery', where: { active: { equals: true } }, sort: 'order', limit: 50, depth: 1 }),
     ])
 
   return {
