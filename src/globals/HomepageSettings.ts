@@ -283,10 +283,12 @@ export const HomepageSettings: GlobalConfig = {
       name: 'appointmentCopy',
       label: 'Consultation Options',
       type: 'group',
+      admin: { description: 'Controls the consultation cards on both Home and About. Leave the Appointment Options switch off to edit all copy here.' },
       fields: [
         { name: 'useExisting', label: "Use the existing Appointment Options fields", type: 'checkbox', required: true, defaultValue: false },
         { name: 'eyebrow', label: "Introductory label", type: 'text', required: true, defaultValue: "Choose what works for you" },
         { name: 'heading', label: "Heading", type: 'text', required: true, defaultValue: "Consultation options" },
+        { name: 'feeNote', label: 'Fee note', type: 'text', defaultValue: 'Consultation fees available on request.' },
         { name: 'onlineTitle', label: "Online title", type: 'text', required: true, defaultValue: "Online Video Consultation" },
         { name: 'onlineText', label: "Online description", type: 'textarea', required: true, defaultValue: "Speak with Dr. Saima from home. Available for patients across Pakistan and internationally, subject to availability." },
         { name: 'onlineBenefits', label: "Online benefits (one per line)", type: 'textarea', required: true, defaultValue: "Private video consultation\nConfirmed time on WhatsApp\nNo registration form required" },

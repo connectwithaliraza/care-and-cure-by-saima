@@ -1546,6 +1546,7 @@ export interface HomepageSetting {
     onlineBenefits: string;
     onlineButton: string;
     onlineMessage: string;
+    feeNote?: string | null;
     clinicTitle: string;
     clinicText: string;
     clinicBenefits: string;
@@ -1951,6 +1952,7 @@ export interface HomepageSettingsSelect<T extends boolean = true> {
     onlineBenefits?: T;
     onlineButton?: T;
     onlineMessage?: T;
+    feeNote?: T;
     clinicTitle?: T;
     clinicText?: T;
     clinicBenefits?: T;

@@ -9,6 +9,7 @@ import { MediaImage } from '@/components/home/MediaImage'
 import { WhatsAppButton } from '@/components/home/WhatsAppButton'
 import { PhoneIcon, TrackedLink, WhatsAppLink } from '@/components/home/WhatsAppLink'
 import { displayHours } from '@/lib/clinic'
+import { resolveConsultationOptions } from '@/lib/consultationOptions'
 import { getHomepageData } from '@/lib/getHomepageData'
 import { getAbsoluteMediaURL } from '@/lib/media'
 import type { Media } from '@/payload-types'
@@ -69,11 +70,8 @@ function galleryCategory(category: string | null | undefined) {
 export default async function HomePage() {
   const data = await getHomepageData()
   const { homepage, whatsapp } = data
-  const { hero, trust, doctorCopy, serviceCopy, steps, visit, reviews, faqCopy, homeLabels, contactCopy, appointmentCopy, headerCopy, footerCopy } = homepage
-  const { consultationOptions } = homepage
-  const useAppointmentSettings = appointmentCopy.useExisting
-  const online = consultationOptions?.videoConsultation
-  const inPerson = consultationOptions?.clinicVisit
+  const { hero, trust, doctorCopy, serviceCopy, steps, visit, reviews, faqCopy, homeLabels, contactCopy, headerCopy, footerCopy } = homepage
+  const options = resolveConsultationOptions(homepage)
   const clinicPhone = data.contact.phone
   const clinicAddress = data.contact.address
   const waNumber = whatsapp.number || clinicPhone
@@ -168,13 +166,23 @@ export default async function HomePage() {
 
     <section className="home-section home-section-tint" id="treatments"><div className="home-container"><HomeHeading eyebrow={serviceCopy.eyebrow} title={serviceCopy.heading} text={serviceCopy.intro}/><div className="service-grid">{services.map(([icon, title, description]) => <article className="service-card" key={title}><span className="home-icon-box"><LineIcon name={icon}/></span><h3>{title}</h3><p>{description}</p></article>)}<article className="service-card service-card-cta"><span className="home-icon-box"><LineIcon name="help"/></span><h3>{serviceCopy.helpTitle}</h3><p>{serviceCopy.helpText}</p><WhatsAppLink number={waNumber} message={waMessage} placement="service-unsure" className="home-button home-button-whatsapp">{serviceCopy.helpButton}</WhatsAppLink></article></div></div></section>
 
-    <section className="home-section"><div className="home-container"><HomeHeading eyebrow={useAppointmentSettings ? consultationOptions?.eyebrow || undefined : appointmentCopy.eyebrow}
-      title={useAppointmentSettings ? consultationOptions?.heading || appointmentCopy.heading : appointmentCopy.heading}
-      text={useAppointmentSettings ? consultationOptions?.intro || undefined : undefined}/><div className="consult-card-grid"><article className="consult-card"><span className="home-icon-box"><LineIcon name="video"/></span><h3>{useAppointmentSettings ? online?.title || appointmentCopy.onlineTitle : appointmentCopy.onlineTitle}</h3><p>{useAppointmentSettings ? online?.description || appointmentCopy.onlineText : appointmentCopy.onlineText}</p><ul>{(useAppointmentSettings && online?.benefits?.length
-      ? online.benefits.map(({ benefit }) => benefit)
-      : appointmentCopy.onlineBenefits.split('\n')).filter(Boolean).map((benefit, index) => <li key={index}>{benefit}</li>)}</ul><WhatsAppLink number={waNumber} message={`${waMessage} ${appointmentCopy.onlineMessage}`} placement="consultation-online">{useAppointmentSettings ? online?.ctaLabel || appointmentCopy.onlineButton : appointmentCopy.onlineButton}</WhatsAppLink></article><article className="consult-card"><span className="home-icon-box"><LineIcon name="clinic"/></span><h3>{useAppointmentSettings ? inPerson?.title || appointmentCopy.clinicTitle : appointmentCopy.clinicTitle}</h3><p>{useAppointmentSettings ? inPerson?.description || appointmentCopy.clinicText : appointmentCopy.clinicText}</p><ul>{(useAppointmentSettings && inPerson?.benefits?.length
-      ? inPerson.benefits.map(({ benefit }) => benefit)
-      : appointmentCopy.clinicBenefits.split('\n')).filter(Boolean).map((benefit, index) => <li key={index}>{benefit}</li>)}</ul><WhatsAppLink number={waNumber} message={`${waMessage} ${appointmentCopy.clinicMessage}`} placement="consultation-clinic">{useAppointmentSettings ? inPerson?.ctaLabel || appointmentCopy.clinicButton : appointmentCopy.clinicButton}</WhatsAppLink></article></div></div></section>
+    <section className="home-section"><div className="home-container">
+      <HomeHeading eyebrow={options.eyebrow} title={options.heading} text={options.intro} />
+      <div className="consult-card-grid">
+        {options.cards.map((card) => (
+          <article className="consult-card" key={card.kind}>
+            <span className="home-icon-box"><LineIcon name={card.kind === 'online' ? 'video' : 'clinic'} /></span>
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+            <ul>{card.benefits.map((benefit, index) => <li key={index}>{benefit}</li>)}</ul>
+            {options.feeNote && <p>{options.feeNote}</p>}
+            <WhatsAppLink number={waNumber} message={[waMessage, card.message].filter(Boolean).join(' ')} placement={`consultation-${card.kind}`}>
+              {card.label}
+            </WhatsAppLink>
+          </article>
+        ))}
+      </div>
+    </div></section>
 
     <section className="home-section home-section-tint"><div className="home-container"><HomeHeading eyebrow={steps.eyebrow} title={steps.heading}/><div className="steps-grid"><article><LineIcon name="message"/><span>1</span><h3>{steps.messageTitle}</h3><p>{steps.messageText}</p></article><article><LineIcon name="calendar"/><span>2</span><h3>{steps.confirmTitle}</h3><p>{steps.confirmText}</p></article><article><LineIcon name="person"/><span>3</span><h3>{steps.meetTitle}</h3><p>{steps.meetText}</p></article></div></div></section>
 

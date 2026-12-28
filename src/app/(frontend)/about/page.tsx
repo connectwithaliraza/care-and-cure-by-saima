@@ -12,6 +12,7 @@ import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { EditorialTrust, getEditorialPersonName } from '@/components/site/EditorialTrust'
 import { PageShell } from '@/components/site/PageShell'
 import { displayHours, portrait, publicLink, updateAddress } from '@/lib/clinic'
+import { resolveConsultationOptions } from '@/lib/consultationOptions'
 import { getMediaURL } from '@/lib/media'
 import { createMetadata } from '@/lib/seo'
 import { getSiteData } from '@/lib/siteData'
@@ -27,11 +28,11 @@ const getAbout = cache(async () => {
 async function getAboutSupportingContent() {
   const payload = await getPayload({ config })
   const [homepage, gallery, videos] = await Promise.all([
-    payload.findGlobal({ slug: 'homepage-settings', select: { consultationOptions: true } }),
+    payload.findGlobal({ slug: 'homepage-settings', select: { consultationOptions: true, appointmentCopy: true } }),
     payload.find({ collection: 'gallery', where: { active: { equals: true } }, sort: 'order', limit: 50, depth: 1 }),
     payload.find({ collection: 'videos', where: { featured: { equals: true } }, sort: '-publishedAt', limit: 6, depth: 1 }),
   ])
-  return { options: homepage.consultationOptions, gallery: gallery.docs, videos: videos.docs }
+  return { options: resolveConsultationOptions(homepage), gallery: gallery.docs, videos: videos.docs }
 }
 
 function originalMedia(media: Media | number | null | undefined) {
@@ -79,10 +80,7 @@ export default async function AboutPage() {
     credentialsCopy.registration,
     credentialsCopy.certifications,
   ].flatMap((value) => value?.trim() ? lines(value) : [])
-  const consultations = [
-    { title: consultationCopy.onlineTitle, option: content.options?.videoConsultation, message: consultationCopy.onlineMessage, icon: Video, placement: 'about-online' },
-    { title: consultationCopy.clinicTitle, option: content.options?.clinicVisit, message: consultationCopy.clinicMessage, icon: MapPin, placement: 'about-clinic' },
-  ]
+  const options = content.options
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Person', name: about.doctorName,
     description: about.intro, image: portrait(about.image)?.url,
@@ -188,16 +186,18 @@ export default async function AboutPage() {
 
         <section id="book-appointment" className="doctor-about-tint">
           <div className="container doctor-about-section">
-            <h2>{consultationCopy.optionsHeading}</h2>
+            {options.eyebrow && <p className="eyebrow">{options.eyebrow}</p>}
+            <h2>{options.heading}</h2>
+            {options.intro && <p>{options.intro}</p>}
             <div className="doctor-about-options">
-              {consultations.map(({ title, option, message: bookingMessage, icon: Icon, placement }) => (
-                <div className="doctor-about-panel doctor-about-option" key={placement}>
-                  <Icon aria-hidden="true" />
-                  <h3>{title}</h3>
-                  {option?.description && <p>{option.description}</p>}
-                  {Boolean(option?.benefits?.length) && <ul>{option?.benefits.map((item, index) => <li key={item.id || index}>{item.benefit}</li>)}</ul>}
-                  <p>{consultationCopy.feeNote}</p>
-                  <WhatsAppLink number={number} message={bookingMessage} placement={placement}>{option?.ctaLabel || profile.bookingLabel}</WhatsAppLink>
+              {options.cards.map((card) => (
+                <div className="doctor-about-panel doctor-about-option" key={card.kind}>
+                  {card.kind === 'online' ? <Video aria-hidden="true" /> : <MapPin aria-hidden="true" />}
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+                  <ul>{card.benefits.map((benefit, index) => <li key={index}>{benefit}</li>)}</ul>
+                  {options.feeNote && <p>{options.feeNote}</p>}
+                  <WhatsAppLink number={number} message={[message, card.message].filter(Boolean).join(' ')} placement={`about-${card.kind}`}>{card.label}</WhatsAppLink>
                 </div>
               ))}
             </div>

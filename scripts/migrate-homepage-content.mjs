@@ -111,6 +111,7 @@ Confirmed time on WhatsApp
 No registration form required' NOT NULL,
       ADD COLUMN IF NOT EXISTS "appointment_copy_online_button" varchar DEFAULT 'Ask about online consultation' NOT NULL,
       ADD COLUMN IF NOT EXISTS "appointment_copy_online_message" varchar DEFAULT 'I am interested in an online video consultation.' NOT NULL,
+      ADD COLUMN IF NOT EXISTS "appointment_copy_fee_note" varchar DEFAULT 'Consultation fees available on request.',
       ADD COLUMN IF NOT EXISTS "appointment_copy_clinic_title" varchar DEFAULT 'Physical Clinic Visit' NOT NULL,
       ADD COLUMN IF NOT EXISTS "appointment_copy_clinic_text" varchar DEFAULT 'Visit the clinic at 47 J2 Block, Johar Town, near Expo Center Gate 2 after confirming availability.' NOT NULL,
       ADD COLUMN IF NOT EXISTS "appointment_copy_clinic_benefits" varchar DEFAULT 'Private in-person consultation

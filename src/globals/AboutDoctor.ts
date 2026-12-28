@@ -60,12 +60,12 @@ export const AboutDoctor: GlobalConfig = {
       fields: [
         { name: 'areasHeading', type: 'text', required: true, defaultValue: "Consultation Areas" },
         { name: 'areas', type: 'textarea', required: true, defaultValue: "Child & Family Wellbeing\nChild Growth\nWomen’s Wellbeing\nFertility Concerns\nEmotional Wellbeing\nEveryday Health Concerns" },
-        { name: 'optionsHeading', type: 'text', required: true, defaultValue: "Consultation Options" },
-        { name: 'onlineTitle', type: 'text', required: true, defaultValue: "Online Video Consultation" },
-        { name: 'clinicTitle', type: 'text', required: true, defaultValue: "Physical Clinic Visit" },
-        { name: 'feeNote', type: 'text', required: true, defaultValue: "Consultation fees available on request." },
-        { name: 'onlineMessage', type: 'text', required: true, defaultValue: "I would like to book an online video consultation." },
-        { name: 'clinicMessage', type: 'text', required: true, defaultValue: "I would like to book an in-clinic consultation." },
+        { name: 'optionsHeading', type: 'text', required: true, defaultValue: "Consultation Options", admin: { hidden: true } },
+        { name: 'onlineTitle', type: 'text', required: true, defaultValue: "Online Video Consultation", admin: { hidden: true } },
+        { name: 'clinicTitle', type: 'text', required: true, defaultValue: "Physical Clinic Visit", admin: { hidden: true } },
+        { name: 'feeNote', type: 'text', required: true, defaultValue: "Consultation fees available on request.", admin: { hidden: true } },
+        { name: 'onlineMessage', type: 'text', required: true, defaultValue: "I would like to book an online video consultation.", admin: { hidden: true } },
+        { name: 'clinicMessage', type: 'text', required: true, defaultValue: "I would like to book an in-clinic consultation.", admin: { hidden: true } },
       ],
     },
     {
