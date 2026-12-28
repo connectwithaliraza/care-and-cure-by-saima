@@ -1684,6 +1684,45 @@ export interface SeoDefault {
  * via the `definition` "about-doctor".
  */
 export interface AboutDoctor {
+  profile: {
+    heroHeading: string;
+    subtitle: string;
+    bookingLabel: string;
+    experienceLabel: string;
+    formatsLabel: string;
+    locationLabel: string;
+    storyHeading: string;
+    approachHeading: string;
+    approachPoints: string;
+  };
+  recognition: {
+    heading: string;
+    awardTitle: string;
+    details: string;
+  };
+  credentialsCopy: {
+    heading: string;
+    publishVerified: boolean;
+    registration?: string | null;
+    certifications?: string | null;
+  };
+  consultationCopy: {
+    areasHeading: string;
+    areas: string;
+    optionsHeading: string;
+    onlineTitle: string;
+    clinicTitle: string;
+    feeNote: string;
+    onlineMessage: string;
+    clinicMessage: string;
+  };
+  pageLabels: {
+    videosHeading: string;
+    galleryHeading: string;
+    locationEyebrow: string;
+    directionsLabel: string;
+    finalHeading: string;
+  };
   id: number;
   pageTitle: string;
   doctorName: string;
@@ -2061,6 +2100,11 @@ export interface SeoDefaultsSelect<T extends boolean = true> {
  * via the `definition` "about-doctor_select".
  */
 export interface AboutDoctorSelect<T extends boolean = true> {
+  profile?: T | { heroHeading?: T; subtitle?: T; bookingLabel?: T; experienceLabel?: T; formatsLabel?: T; locationLabel?: T; storyHeading?: T; approachHeading?: T; approachPoints?: T };
+  recognition?: T | { heading?: T; awardTitle?: T; details?: T };
+  credentialsCopy?: T | { heading?: T; publishVerified?: T; registration?: T; certifications?: T };
+  consultationCopy?: T | { areasHeading?: T; areas?: T; optionsHeading?: T; onlineTitle?: T; clinicTitle?: T; feeNote?: T; onlineMessage?: T; clinicMessage?: T };
+  pageLabels?: T | { videosHeading?: T; galleryHeading?: T; locationEyebrow?: T; directionsLabel?: T; finalHeading?: T };
   pageTitle?: T;
   doctorName?: T;
   image?: T;

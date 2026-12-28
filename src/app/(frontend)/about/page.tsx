@@ -1,34 +1,88 @@
-import { updateAddress, credentials, portrait } from '@/lib/clinic'
+import './about.css'
+
+import { CalendarDays, Clock3, Heart, HeartHandshake, HeartPulse, MapPin, Sprout, Users, Video } from 'lucide-react'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
+import { cache } from 'react'
 
 import config from '@payload-config'
-import { ConsultationOptions } from '@/components/home/ConsultationOptions'
 import { MediaImage } from '@/components/home/MediaImage'
+import { WhatsAppLink } from '@/components/home/WhatsAppLink'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
-import { PageShell } from '@/components/site/PageShell'
 import { EditorialTrust, getEditorialPersonName } from '@/components/site/EditorialTrust'
+import { PageShell } from '@/components/site/PageShell'
+import { displayHours, portrait, publicLink, updateAddress } from '@/lib/clinic'
+import { getMediaURL } from '@/lib/media'
 import { createMetadata } from '@/lib/seo'
 import { getSiteData } from '@/lib/siteData'
+import type { Media } from '@/payload-types'
 
-async function getAboutData() {
+export const dynamic = 'force-dynamic'
+
+const getAbout = cache(async () => {
   const payload = await getPayload({ config })
-  const [about, homepage] = await Promise.all([
-    payload.findGlobal({ slug: 'about-doctor', depth: 1 }),
-    payload.findGlobal({ slug: 'homepage-settings', depth: 1 }),
+  return payload.findGlobal({ slug: 'about-doctor', depth: 1 })
+})
+
+async function getAboutSupportingContent() {
+  const payload = await getPayload({ config })
+  const [homepage, gallery, videos] = await Promise.all([
+    payload.findGlobal({ slug: 'homepage-settings', select: { consultationOptions: true } }),
+    payload.find({ collection: 'gallery', where: { active: { equals: true } }, sort: 'order', limit: 50, depth: 1 }),
+    payload.find({ collection: 'videos', where: { featured: { equals: true } }, sort: '-publishedAt', limit: 6, depth: 1 }),
   ])
-  return { about, homepage }
+  return { options: homepage.consultationOptions, gallery: gallery.docs, videos: videos.docs }
+}
+
+function originalMedia(media: Media | number | null | undefined) {
+  const asset = portrait(media)
+  if (!asset || !getMediaURL(asset)) return null
+  return /demo-assets|hero-clinic-interior|gallery-consultation|treatment-consultation|video-thumbnail/i.test(
+    `${asset.filename ?? ''} ${asset.url ?? ''}`,
+  ) ? null : asset
+}
+
+const areaIcons = [Users, Sprout, Heart, HeartHandshake, HeartPulse, CalendarDays]
+
+function lines(text: string) {
+  return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [{ about }, data] = await Promise.all([getAboutData(), getSiteData()])
+  const [about, data] = await Promise.all([getAbout(), getSiteData()])
   return createMetadata(about.seo, { title: `${about.pageTitle} | ${data.site.siteName}`, description: about.intro, path: '/about', domain: data.site.domain })
 }
 
 export default async function AboutPage() {
-  const [{ about, homepage }, data] = await Promise.all([getAboutData(), getSiteData()])
+  const [about, data, content] = await Promise.all([getAbout(), getSiteData(), getAboutSupportingContent()])
+  const { profile, recognition, credentialsCopy, consultationCopy, pageLabels } = about
   const mapQuery = updateAddress(about.mapQuery || data.contact.address)
-  const mapURL = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`
+  const encodedMapQuery = encodeURIComponent(mapQuery)
+  const mapLink = data.contact.mapURL
+  const directions = mapLink && publicLink(mapLink) ? mapLink : `https://www.google.com/maps/search/?api=1&query=${encodedMapQuery}`
+  const number = data.whatsapp.number || data.contact.phone
+  const message = data.whatsapp.prefilledMessage || ''
+  const doctorPhoto = originalMedia(about.image)
+  const gallery = content.gallery.flatMap((item) => {
+    const media = originalMedia(item.image)
+    return media ? [{ ...item, media, category: item.category?.trim().toLowerCase() }] : []
+  })
+  const award = gallery.find(({ category }) => category === 'award' || category === 'awards')
+  const clinicPhotos = gallery.filter(({ category }) => category === 'clinic').slice(0, 3)
+  const videos = content.videos.flatMap((video) => {
+    const thumbnail = originalMedia(video.thumbnail)
+    return thumbnail && publicLink(video.url) ? [{ ...video, thumbnail }] : []
+  })
+  const qualifications = about.qualifications?.trim()
+  const credentialItems = [
+    qualifications && !/to be verified|to be added|placeholder|years of experience/i.test(qualifications) ? qualifications : '',
+    credentialsCopy.registration,
+    credentialsCopy.certifications,
+  ].flatMap((value) => value?.trim() ? lines(value) : [])
+  const consultations = [
+    { title: consultationCopy.onlineTitle, option: content.options?.videoConsultation, message: consultationCopy.onlineMessage, icon: Video, placement: 'about-online' },
+    { title: consultationCopy.clinicTitle, option: content.options?.clinicVisit, message: consultationCopy.clinicMessage, icon: MapPin, placement: 'about-clinic' },
+  ]
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Person', name: about.doctorName,
     description: about.intro, image: portrait(about.image)?.url,
@@ -39,29 +93,144 @@ export default async function AboutPage() {
     dateModified: about.editorial?.reviewDate || about.updatedAt,
   }
 
-  return <PageShell {...data}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-    <article className="content-page about-page">
-      <div className="container"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Dr. Saima' }]} /></div>
-      <header className="container about-page-hero">
-        <MediaImage media={portrait(about.image)} className="about-page-image" fallbackLabel="Dr. Saima Absar" />
-        <div><p className="eyebrow">About the doctor</p><h1>{about.pageTitle}</h1><p className="about-page-intro">{about.intro}</p><div className="about-focus-tags">{about.areasOfFocus?.map((item) => <span key={item.id || item.area}>{item.area}</span>)}</div><a className="button" href="#book-appointment">Book an appointment</a></div>
-      </header>
+  return (
+    <PageShell {...data}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <article className="doctor-about">
+        <div className="container"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Dr. Saima' }]} /></div>
 
-      <section className="container about-story">
-        <div className="prose"><p className="eyebrow">Meet {about.doctorName}</p>{about.biography.split(/\n\n+/).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-        <aside className="qualification-card"><h2>Professional information</h2><p>{credentials(about.qualifications)}</p></aside>
-      </section>
+        <header className={`container doctor-about-section ${doctorPhoto ? 'doctor-about-split' : ''}`}>
+          <div>
+            <h1>{profile.heroHeading}</h1>
+            <p className="doctor-about-subtitle">{profile.subtitle}</p>
+            <p>{about.intro}</p>
+            <WhatsAppLink number={number} message={message} placement="about-hero">{profile.bookingLabel}</WhatsAppLink>
+          </div>
+          {doctorPhoto && <MediaImage media={doctorPhoto} className="doctor-about-portrait" fallbackLabel={about.doctorName} priority />}
+        </header>
 
-      <section className="container clinic-map-section">
-        <div><p className="eyebrow">Clinic location</p><h2>{about.mapHeading}</h2><p>{data.contact.address}</p><p><a href={`tel:${data.contact.phone}`}>{data.contact.phone}</a>{data.contact.email ? <> · <a href={`mailto:${data.contact.email}`}>{data.contact.email}</a></> : null}</p><a className="button button-outline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`} target="_blank" rel="noreferrer">Open in Google Maps</a></div>
-        <iframe className="clinic-map" src={mapURL} title={`Map showing ${data.site.siteName}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-      </section>
-      <EditorialTrust editorial={about.editorial} />
-    </article>
+        <div className="doctor-about-tint">
+          <ul className="container doctor-about-strip">
+            <li><Clock3 aria-hidden="true" />{profile.experienceLabel}</li>
+            <li><Video aria-hidden="true" />{profile.formatsLabel}</li>
+            <li><MapPin aria-hidden="true" />{profile.locationLabel}</li>
+          </ul>
+        </div>
 
-    <div id="book-appointment">
-      <ConsultationOptions phone={data.contact.phone} settings={homepage.consultationOptions} whatsappNumber={data.whatsapp.number} whatsappMessage={data.whatsapp.prefilledMessage} address={data.contact.address} />
-    </div>
-  </PageShell>
+        <section className="container doctor-about-section doctor-about-split">
+          <div>
+            <h2>{profile.storyHeading}</h2>
+            {about.biography.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          </div>
+          <aside className="doctor-about-panel doctor-about-tint">
+            <h3>{profile.approachHeading}</h3>
+            <ul>{lines(profile.approachPoints).map((point, index) => <li key={index}>{point}</li>)}</ul>
+          </aside>
+        </section>
+
+        {award && (
+          <section className="doctor-about-dark">
+            <div className="container doctor-about-section doctor-about-split">
+              <MediaImage media={award.media} className="doctor-about-award" fallbackLabel={award.title} />
+              <div>
+                <h2>{recognition.heading}</h2>
+                <h3>{recognition.awardTitle}</h3>
+                <p>{recognition.details}</p>
+                {award.caption && <p>{award.caption}</p>}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {credentialsCopy.publishVerified && credentialItems.length > 0 && (
+          <section className="container doctor-about-section">
+            <h2>{credentialsCopy.heading}</h2>
+            <ul className="doctor-about-grid">
+              {credentialItems.map((item, index) => <li key={index} className="doctor-about-panel doctor-about-tint">{item}</li>)}
+            </ul>
+          </section>
+        )}
+
+        <section className="doctor-about-tint">
+          <div className="container doctor-about-section">
+            <h2>{consultationCopy.areasHeading}</h2>
+            <ul className="doctor-about-grid">
+              {lines(consultationCopy.areas).map((area, index) => {
+                const Icon = areaIcons[index % areaIcons.length]
+                return <li key={index} className="doctor-about-area"><Icon aria-hidden="true" /><h3>{area}</h3></li>
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {videos.length > 0 && (
+          <section className="container doctor-about-section">
+            <h2>{pageLabels.videosHeading}</h2>
+            <div className="doctor-about-grid">
+              {videos.map((video) => (
+                <a className="doctor-about-video" key={video.id} href={video.url} target="_blank" rel="noreferrer">
+                  <MediaImage media={video.thumbnail} fallbackLabel={video.title} />
+                  <h3>{video.title}</h3>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {clinicPhotos.length > 0 && (
+          <section className="container doctor-about-section">
+            <h2>{pageLabels.galleryHeading}</h2>
+            <div className={`doctor-about-gallery doctor-about-gallery-${clinicPhotos.length}`}>
+              {clinicPhotos.map((item) => <MediaImage media={item.media} fallbackLabel={item.title} key={item.id} />)}
+            </div>
+          </section>
+        )}
+
+        <section id="book-appointment" className="doctor-about-tint">
+          <div className="container doctor-about-section">
+            <h2>{consultationCopy.optionsHeading}</h2>
+            <div className="doctor-about-options">
+              {consultations.map(({ title, option, message: bookingMessage, icon: Icon, placement }) => (
+                <div className="doctor-about-panel doctor-about-option" key={placement}>
+                  <Icon aria-hidden="true" />
+                  <h3>{title}</h3>
+                  {option?.description && <p>{option.description}</p>}
+                  {Boolean(option?.benefits?.length) && <ul>{option?.benefits.map((item, index) => <li key={item.id || index}>{item.benefit}</li>)}</ul>}
+                  <p>{consultationCopy.feeNote}</p>
+                  <WhatsAppLink number={number} message={bookingMessage} placement={placement}>{option?.ctaLabel || profile.bookingLabel}</WhatsAppLink>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="container doctor-about-section doctor-about-split">
+          <div>
+            <p className="eyebrow">{pageLabels.locationEyebrow}</p>
+            <h2>{about.mapHeading}</h2>
+            <address>
+              <p>{data.contact.address}</p>
+              <p><a href={`tel:${data.contact.phone.replace(/[^\d+]/g, '')}`}>{data.contact.phone}</a>
+                {data.contact.email && <> · <a href={`mailto:${data.contact.email}`}>{data.contact.email}</a></>}
+              </p>
+            </address>
+            {data.timings.schedule?.length ? <ul className="doctor-about-hours">
+              {data.timings.schedule.map((row) => <li key={row.id || row.days}><strong>{row.days}</strong> {displayHours(row)}</li>)}
+            </ul> : null}
+            <a className="button button-outline" href={directions} target="_blank" rel="noreferrer">{pageLabels.directionsLabel}</a>
+          </div>
+          <iframe className="doctor-about-map" src={`https://www.google.com/maps?q=${encodedMapQuery}&output=embed`} title={`Map showing ${data.site.siteName}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </section>
+
+        <EditorialTrust editorial={about.editorial} />
+
+        <section className="doctor-about-dark">
+          <div className="container doctor-about-section doctor-about-final">
+            <h2>{pageLabels.finalHeading}</h2>
+            <WhatsAppLink number={number} message={message} placement="about-final">{profile.bookingLabel}</WhatsAppLink>
+          </div>
+        </section>
+      </article>
+    </PageShell>
+  )
 }

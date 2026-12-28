@@ -1,0 +1,111 @@
+.doctor-about {
+  color: var(--home-navy);
+  overflow-wrap: anywhere;
+}
+
+.doctor-about-section {
+  padding-block: clamp(40px, 6vw, 88px);
+}
+
+.doctor-about h1,
+.doctor-about h2,
+.doctor-about h3 {
+  font-weight: 700;
+  line-height: 1.16;
+  margin: 0 0 1rem;
+}
+
+.doctor-about h1 {
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.doctor-about h2 {
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.doctor-about h3 { font-size: clamp(1rem, 2vw, 1.25rem); }
+.doctor-about p { color: var(--home-text); line-height: 1.7; margin: 0 0 1rem; }
+.doctor-about .doctor-about-subtitle { color: var(--home-teal-dark); font-size: clamp(1.125rem, 2vw, 1.4rem); font-weight: 700; }
+.doctor-about .home-button { width: fit-content; max-width: 100%; text-align: center; }
+.doctor-about-section > :last-child { margin-bottom: 0; }
+.doctor-about-tint { background: var(--home-pale); }
+.doctor-about-dark { background: var(--home-navy); color: var(--home-white); }
+.doctor-about-dark p { color: var(--home-white); }
+
+.doctor-about-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+
+.doctor-about-portrait,
+.doctor-about-award {
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 24px;
+}
+
+.doctor-about-strip,
+.doctor-about-grid,
+.doctor-about-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.doctor-about-strip { padding-block: 20px; margin-block: 0; }
+.doctor-about-strip li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.doctor-about-grid, .doctor-about-hours { padding: 0; margin: 24px 0 0; list-style: none; }
+.doctor-about svg:not(.wa-icon) { color: var(--home-teal); flex-shrink: 0; }
+.doctor-about-panel { padding: clamp(20px, 3vw, 36px); border-radius: 16px; }
+.doctor-about-panel ul { padding-inline-start: 1.25rem; list-style: disc; margin: 0 0 1rem; }
+.doctor-about-panel li + li { margin-top: .5rem; }
+.doctor-about-area { background: var(--home-white); padding: 22px; border-radius: 12px; }
+.doctor-about-area h3, .doctor-about-video h3 { margin: 12px 0 0; }
+.doctor-about-video img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.doctor-about-video:hover h3, .doctor-about-video:focus-visible h3 { text-decoration: underline; }
+
+.doctor-about-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 12px;
+  height: clamp(280px, 42vw, 500px);
+}
+
+.doctor-about-gallery-1 { grid-template-columns: minmax(0, 1fr); }
+.doctor-about-gallery-3 img:first-child { grid-row: span 2; }
+.doctor-about-gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.doctor-about-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.doctor-about-option { display: flex; flex-direction: column; align-items: flex-start; background: var(--home-white); }
+.doctor-about-option h3 { margin-top: 12px; }
+.doctor-about-option .home-button { margin-top: auto; }
+.doctor-about address { font-style: normal; }
+.doctor-about-hours { margin: 0 0 20px; }
+.doctor-about-hours li + li { margin-top: .5rem; }
+.doctor-about-map { width: 100%; min-height: 300px; border: 0; border-radius: 16px; align-self: stretch; }
+.doctor-about-final { text-align: center; }
+.doctor-about-final h2 { margin-bottom: 24px; }
+
+@media (max-width: 850px) {
+  .doctor-about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .doctor-about-split,
+  .doctor-about-strip,
+  .doctor-about-grid,
+  .doctor-about-options { grid-template-columns: minmax(0, 1fr); }
+  .doctor-about-gallery { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; height: auto; }
+  .doctor-about-gallery-3 img:first-child { grid-row: auto; }
+  .doctor-about-gallery img { height: auto; aspect-ratio: 16 / 10; }
+  .doctor-about-map { min-height: 260px; }
+}
