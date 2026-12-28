@@ -8,6 +8,7 @@ import { ClinicPhotoGallery } from '@/components/home/ClinicPhotoGallery'
 import { MediaImage } from '@/components/home/MediaImage'
 import { WhatsAppButton } from '@/components/home/WhatsAppButton'
 import { PhoneIcon, TrackedLink, WhatsAppLink } from '@/components/home/WhatsAppLink'
+import { displayHours } from '@/lib/clinic'
 import { getHomepageData } from '@/lib/getHomepageData'
 import { getAbsoluteMediaURL } from '@/lib/media'
 import type { Media } from '@/payload-types'
@@ -68,7 +69,11 @@ function galleryCategory(category: string | null | undefined) {
 export default async function HomePage() {
   const data = await getHomepageData()
   const { homepage, whatsapp } = data
-  const hero = homepage.hero
+  const { hero, trust, doctorCopy, serviceCopy, steps, visit, reviews, faqCopy, homeLabels, contactCopy, appointmentCopy, headerCopy, footerCopy } = homepage
+  const { consultationOptions } = homepage
+  const useAppointmentSettings = appointmentCopy.useExisting
+  const online = consultationOptions?.videoConsultation
+  const inPerson = consultationOptions?.clinicVisit
   const clinicPhone = data.contact.phone
   const clinicAddress = data.contact.address
   const waNumber = whatsapp.number || clinicPhone
@@ -83,65 +88,65 @@ export default async function HomePage() {
   const mapsURL = data.contact.mapURL || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicAddress)}`
   const concerns = homepage.developmentalSupport?.concerns || []
   const services: [IconName, string, string][] = [
-    ['heart', 'Autism-related concerns', 'A complementary, family-centred consultation for concerns related to behaviour, sleep and daily routines.'],
-    ['focus', 'ADHD-related concerns', 'Discuss attention, restlessness, sleep and day-to-day wellbeing alongside appropriate professional care.'],
-    ['growth', 'Child growth concerns', 'A careful consultation about appetite, height, weight and general childhood wellbeing.'],
-    ['women', 'PCOS and menstrual health', 'Private consultations for menstrual concerns, PCOS-related symptoms and everyday women’s health.'],
-    ['family', 'Fertility concerns', 'A confidential complementary consultation that does not replace fertility assessment or specialist care.'],
+    ['heart', serviceCopy.autismTitle, serviceCopy.autismText],
+    ['focus', serviceCopy.adhdTitle, serviceCopy.adhdText],
+    ['growth', serviceCopy.growthTitle, serviceCopy.growthText],
+    ['women', serviceCopy.pcosTitle, serviceCopy.pcosText],
+    ['family', serviceCopy.fertilityTitle, serviceCopy.fertilityText],
   ]
-  const consultationAreas = [
-    'Autism & ADHD concerns',
-    'Speech & child development',
-    "Women's health & PCOS",
-    'Hormonal & fertility concerns',
-    'Digestive & skin concerns',
-    'Behavioural & learning difficulties',
-  ]
+  const consultationAreas = doctorCopy.areas.split('\n').map((area) => area.trim()).filter(Boolean)
   const faqFallback = [
-    ['Where is the clinic located?', `The clinic is located at ${clinicAddress}.`],
-    ['Are online consultations available?', 'Yes. Online video consultations are available for patients in Pakistan and abroad, subject to availability.'],
-    ['What are the consultation fees?', 'Please message the clinic on WhatsApp for current consultation fees and availability.'],
-    ['Do I need to book before visiting?', 'Please confirm availability on WhatsApp before visiting so the clinic can guide you about the best time.'],
-    ['Can homeopathy cure autism?', 'No. Autism is not an illness to be cured. Homeopathy should not replace evidence-based developmental, behavioural, educational or medical support.'],
+    [faqCopy.question1, faqCopy.answer1.replaceAll('{address}', () => clinicAddress)],
+    [faqCopy.question2, faqCopy.answer2],
+    [faqCopy.question3, faqCopy.answer3],
+    [faqCopy.question4, faqCopy.answer4],
+    [faqCopy.question5, faqCopy.answer5],
   ]
-  const faqs = faqFallback.map(([question, answer]) => ({ question, answer }))
+  const faqs = faqCopy.useCollection ? data.faqs : faqFallback.map(([question, answer]) => ({ question, answer }))
   const approvedVideos = data.videos.filter((video) => approvedOriginalMedia(video.thumbnail))
-  const footerTimings = { ...data.timings, schedule: [{ days: 'Monday – Saturday', hours: '11:00 AM – 9:00 PM', closed: false }], appointmentNote: 'Please confirm availability on WhatsApp before visiting.' }
+  const footerTimings = footerCopy.useTimings ? data.timings : {
+    ...data.timings,
+    schedule: [{ days: footerCopy.days, hours: footerCopy.time, closed: false }],
+    appointmentNote: footerCopy.note,
+  }
+  const configuredHours = data.timings.schedule?.map((row) => `${row.days}, ${displayHours(row)}`).join(' · ')
+  const clinicHours = footerCopy.useTimings ? configuredHours || footerCopy.hours : footerCopy.hours
+  const shortHours = footerCopy.useTimings ? clinicHours : footerCopy.shortHours
   const clinicJsonLd = {
     '@context': 'https://schema.org', '@type': 'MedicalClinic', name: data.site.siteName,
     url: `https://${data.site.domain}`, telephone: clinicPhone, email: data.contact.email,
-    address: { '@type': 'PostalAddress', streetAddress: '47 J2 Block, near Expo Center Gate 2', addressLocality: 'Johar Town, Lahore', addressCountry: 'PK' },
-    openingHours: 'Mo-Sa 11:00-21:00', founder: { '@type': 'Person', name: data.site.doctorName },
-    medicalSpecialty: 'Complementary and Alternative Medicine',
+    address: { '@type': 'PostalAddress', streetAddress: clinicAddress, addressCountry: 'PK' },
+    openingHours: footerCopy.schemaHours, founder: { '@type': 'Person', name: data.site.doctorName },
+    medicalSpecialty: homeLabels.medicalSpecialty,
   }
 
   return <main id="top" className="premium-home">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd).replace(/</g, '\\u003c') }} />
-    <Header site={data.site} contact={data.contact} medicalKits={data.medicalKits} whatsappNumber={waNumber} whatsappMessage={waMessage} />
+    <Header site={data.site} contact={data.contact} medicalKits={data.medicalKits} whatsappNumber={waNumber} whatsappMessage={waMessage} copy={headerCopy} hours={configuredHours || clinicHours} />
 
     <section className="home-hero"><div className="home-container home-hero-grid">
       <div className="home-hero-copy"><p className="home-eyebrow">{hero.eyebrow}</p><h1>{hero.heading}</h1><p>{hero.description}</p><div className="home-actions"><WhatsAppLink number={waNumber} message={waMessage} placement="hero">{hero.whatsappButtonLabel}</WhatsAppLink><TrackedLink href={`tel:${clinicPhone}`} event="phone_call_click" placement="hero" className="home-button home-button-call"><PhoneIcon/>{hero.callButtonLabel}</TrackedLink></div><p className="home-support-note">{hero.disclaimer}</p></div>
       <div className="home-hero-media"><MediaImage media={doctorImage} priority className="home-hero-image" fallbackLabel="Original photograph of Dr. Saima Absar required"/><div className="doctor-overlay"><strong>{hero.doctorName}</strong><span>{hero.experienceLabel}</span></div></div>
     </div></section>
 
-    <section className="trust-strip" aria-label="Clinic information"><div className="home-container trust-grid"><div><LineIcon name="person"/><span><strong>5+ years</strong> of experience</span></div><div><LineIcon name="video"/><span>Online and physical consultations</span></div><div><LineIcon name="heart"/><span>Private consultations</span></div><div><LineIcon name="pin"/><span>Johar Town, Lahore</span></div></div></section>
+    <section className="trust-strip" aria-label="Clinic information"><div className="home-container trust-grid"><div><LineIcon name="person"/><span><strong>{trust.experience}</strong> {trust.experienceSuffix}</span></div><div><LineIcon name="video"/><span>{trust.formats}</span></div><div><LineIcon name="heart"/><span>{trust.privacy}</span></div><div><LineIcon name="pin"/><span>{trust.location}</span></div></div></section>
 
     <section className="home-section home-about-section" id="about">
       <div className="home-container home-about-grid">
         <AboutImageSlider items={aboutGallery} />
         <div className="home-about-content">
           <header className="home-about-header">
-            <p className="home-about-label">Meet your consultant</p>
-            <h2>Meet Dr. Saima Absar</h2>
-            <p className="home-about-subtitle">Homeopathic Doctor in Johar Town, Lahore</p>
+            <p className="home-about-label">{doctorCopy.eyebrow}</p>
+            <h2>{homepage.about.heading}</h2>
+            <p className="home-about-subtitle">{doctorCopy.subtitle}</p>
           </header>
 
           <p className="home-about-intro">
-            With over 5 years of experience, Dr. Saima Absar offers personalised homeopathic consultations for children, women and adults at Care &amp; Cure Homeopathic Clinic in Johar Town, Lahore.
+            {doctorCopy.useAboutText ? homepage.about.text : doctorCopy.intro}
           </p>
 
           <div className="home-about-areas">
-            <h3>Areas of Consultation</h3>
+            <h3>{doctorCopy.areasHeading}</h3>
             <ul>
               {consultationAreas.map((area) => (
                 <li key={area}><CircleCheck aria-hidden="true" size={18} strokeWidth={1.9} /><span>{area}</span></li>
@@ -151,49 +156,58 @@ export default async function HomePage() {
 
           <aside className="home-award-card" aria-label="Professional award recognition">
             <Award aria-hidden="true" size={28} strokeWidth={1.8} />
-            <div><h3>Iconic Women CEO Award</h3><p>Professional recognition</p></div>
+            <div><h3>{doctorCopy.awardTitle}</h3><p>{doctorCopy.awardNote}</p></div>
           </aside>
 
           <p className="home-about-closing">
-            Offering private, individualised consultations in Lahore and online worldwide, designed to complement appropriate medical and evidence-based care.
+            {doctorCopy.closing}
           </p>
         </div>
       </div>
     </section>
 
-    <section className="home-section home-section-tint" id="treatments"><div className="home-container"><HomeHeading eyebrow="Consultation areas" title="How we may support you" text="Discuss your concerns in a private consultation. No treatment or cure outcome is guaranteed."/><div className="service-grid">{services.map(([icon, title, description]) => <article className="service-card" key={title}><span className="home-icon-box"><LineIcon name={icon}/></span><h3>{title}</h3><p>{description}</p></article>)}<article className="service-card service-card-cta"><span className="home-icon-box"><LineIcon name="help"/></span><h3>Not sure where to start?</h3><p>Tell the clinic what you would like guidance about and ask which consultation may be appropriate.</p><WhatsAppLink number={waNumber} message={waMessage} placement="service-unsure" className="home-button home-button-whatsapp">Ask the clinic</WhatsAppLink></article></div></div></section>
+    <section className="home-section home-section-tint" id="treatments"><div className="home-container"><HomeHeading eyebrow={serviceCopy.eyebrow} title={serviceCopy.heading} text={serviceCopy.intro}/><div className="service-grid">{services.map(([icon, title, description]) => <article className="service-card" key={title}><span className="home-icon-box"><LineIcon name={icon}/></span><h3>{title}</h3><p>{description}</p></article>)}<article className="service-card service-card-cta"><span className="home-icon-box"><LineIcon name="help"/></span><h3>{serviceCopy.helpTitle}</h3><p>{serviceCopy.helpText}</p><WhatsAppLink number={waNumber} message={waMessage} placement="service-unsure" className="home-button home-button-whatsapp">{serviceCopy.helpButton}</WhatsAppLink></article></div></div></section>
 
-    <section className="home-section"><div className="home-container"><HomeHeading eyebrow="Choose what works for you" title="Consultation options"/><div className="consult-card-grid"><article className="consult-card"><span className="home-icon-box"><LineIcon name="video"/></span><h3>Online Video Consultation</h3><p>Speak with Dr. Saima from home. Available for patients across Pakistan and internationally, subject to availability.</p><ul><li>Private video consultation</li><li>Confirmed time on WhatsApp</li><li>No registration form required</li></ul><WhatsAppLink number={waNumber} message={`${waMessage} I am interested in an online video consultation.`} placement="consultation-online">Ask about online consultation</WhatsAppLink></article><article className="consult-card"><span className="home-icon-box"><LineIcon name="clinic"/></span><h3>Physical Clinic Visit</h3><p>Visit the clinic at 47 J2 Block, Johar Town, near Expo Center Gate 2 after confirming availability.</p><ul><li>Private in-person consultation</li><li>Monday–Saturday, 11 AM–9 PM</li><li>Easy WhatsApp confirmation</li></ul><WhatsAppLink number={waNumber} message={`${waMessage} I am interested in a physical clinic visit.`} placement="consultation-clinic">Ask about a clinic visit</WhatsAppLink></article></div></div></section>
+    <section className="home-section"><div className="home-container"><HomeHeading eyebrow={useAppointmentSettings ? consultationOptions?.eyebrow || undefined : appointmentCopy.eyebrow}
+      title={useAppointmentSettings ? consultationOptions?.heading || appointmentCopy.heading : appointmentCopy.heading}
+      text={useAppointmentSettings ? consultationOptions?.intro || undefined : undefined}/><div className="consult-card-grid"><article className="consult-card"><span className="home-icon-box"><LineIcon name="video"/></span><h3>{useAppointmentSettings ? online?.title || appointmentCopy.onlineTitle : appointmentCopy.onlineTitle}</h3><p>{useAppointmentSettings ? online?.description || appointmentCopy.onlineText : appointmentCopy.onlineText}</p><ul>{(useAppointmentSettings && online?.benefits?.length
+      ? online.benefits.map(({ benefit }) => benefit)
+      : appointmentCopy.onlineBenefits.split('\n')).filter(Boolean).map((benefit, index) => <li key={index}>{benefit}</li>)}</ul><WhatsAppLink number={waNumber} message={`${waMessage} ${appointmentCopy.onlineMessage}`} placement="consultation-online">{useAppointmentSettings ? online?.ctaLabel || appointmentCopy.onlineButton : appointmentCopy.onlineButton}</WhatsAppLink></article><article className="consult-card"><span className="home-icon-box"><LineIcon name="clinic"/></span><h3>{useAppointmentSettings ? inPerson?.title || appointmentCopy.clinicTitle : appointmentCopy.clinicTitle}</h3><p>{useAppointmentSettings ? inPerson?.description || appointmentCopy.clinicText : appointmentCopy.clinicText}</p><ul>{(useAppointmentSettings && inPerson?.benefits?.length
+      ? inPerson.benefits.map(({ benefit }) => benefit)
+      : appointmentCopy.clinicBenefits.split('\n')).filter(Boolean).map((benefit, index) => <li key={index}>{benefit}</li>)}</ul><WhatsAppLink number={waNumber} message={`${waMessage} ${appointmentCopy.clinicMessage}`} placement="consultation-clinic">{useAppointmentSettings ? inPerson?.ctaLabel || appointmentCopy.clinicButton : appointmentCopy.clinicButton}</WhatsAppLink></article></div></div></section>
 
-    <section className="home-section home-section-tint"><div className="home-container"><HomeHeading eyebrow="Simple process" title="How to arrange a consultation"/><div className="steps-grid"><article><LineIcon name="message"/><span>1</span><h3>Message us on WhatsApp</h3><p>Ask about fees, availability and the consultation format.</p></article><article><LineIcon name="calendar"/><span>2</span><h3>Confirm availability</h3><p>The clinic will guide you to a suitable available time.</p></article><article><LineIcon name="person"/><span>3</span><h3>Meet Dr. Saima</h3><p>Join online or visit the Johar Town clinic.</p></article></div></div></section>
+    <section className="home-section home-section-tint"><div className="home-container"><HomeHeading eyebrow={steps.eyebrow} title={steps.heading}/><div className="steps-grid"><article><LineIcon name="message"/><span>1</span><h3>{steps.messageTitle}</h3><p>{steps.messageText}</p></article><article><LineIcon name="calendar"/><span>2</span><h3>{steps.confirmTitle}</h3><p>{steps.confirmText}</p></article><article><LineIcon name="person"/><span>3</span><h3>{steps.meetTitle}</h3><p>{steps.meetText}</p></article></div></div></section>
 
-    {concerns.length ? <section className="home-section home-compact-section"><div className="home-container"><HomeHeading title="Other concerns you may discuss"/><div className="concern-tags">{concerns.map((item) => item.url ? <a href={item.url} key={item.id || item.concern}>{item.concern}</a> : <span key={item.id || item.concern}>{item.concern}</span>)}</div></div></section> : null}
+    {concerns.length ? <section className="home-section home-compact-section"><div className="home-container"><HomeHeading title={homeLabels.concernsHeading}/><div className="concern-tags">{concerns.map((item) => item.url ? <a href={item.url} key={item.id || item.concern}>{item.concern}</a> : <span key={item.id || item.concern}>{item.concern}</span>)}</div></div></section> : null}
 
     <section className="home-section home-clinic-section">
       <div className="home-container">
-        <HomeHeading eyebrow="Visit the clinic" title="Visit Care and Cure in Johar Town" />
+        <HomeHeading eyebrow={visit.eyebrow} title={visit.heading} />
         <ClinicPhotoGallery
           items={clinicGallery}
           address={clinicAddress}
-          hours="Monday to Saturday, 11 AM to 9 PM"
+          hours={clinicHours}
+          labels={visit}
           directionsURL={mapsURL}
           whatsappNumber={waNumber}
-          whatsappMessage={`${waMessage} I would like to book a clinic visit.`}
+          whatsappMessage={`${waMessage} ${visit.bookingMessage}`}
         />
-        {!clinicGallery.length ? <p className="clinic-gallery-empty">Add active, original clinic photographs in the Gallery section of the CMS.</p> : null}
+        {!clinicGallery.length ? <p className="clinic-gallery-empty">{visit.emptyText}</p> : null}
       </div>
     </section>
 
-    <section className="home-section home-section-tint" id="videos"><div className="home-container"><HomeHeading eyebrow="From Dr. Saima" title={homepage.videosHeading || 'Helpful videos'}/><div className="home-card-grid video-grid">{approvedVideos.length ? approvedVideos.map((video) => <a className="home-media-card" href={video.url} target="_blank" rel="noreferrer" key={video.id}><div className="video-thumb"><MediaImage media={video.thumbnail} className="home-card-image" fallbackLabel={`${video.title} video thumbnail`}/><span aria-hidden="true">▶</span></div><div><small>{video.platform}</small><h3>{video.title}</h3>{video.description ? <p>{video.description}</p> : null}</div></a>) : <p className="home-empty">Four original Dr. Saima video thumbnails are required in the CMS. Demo thumbnails are intentionally not displayed.</p>}</div></div></section>
+    <section className="home-section home-section-tint" id="videos"><div className="home-container"><HomeHeading eyebrow={homeLabels.videoEyebrow} title={homepage.videosHeading || 'Helpful videos'}/><div className="home-card-grid video-grid">{approvedVideos.length ? approvedVideos.map((video) => <a className="home-media-card" href={video.url} target="_blank" rel="noreferrer" key={video.id}><div className="video-thumb"><MediaImage media={video.thumbnail} className="home-card-image" fallbackLabel={`${video.title} video thumbnail`}/><span aria-hidden="true">▶</span></div><div><small>{video.platform}</small><h3>{video.title}</h3>{video.description ? <p>{video.description}</p> : null}</div></a>) : <p className="home-empty">{homeLabels.videoEmpty}</p>}</div></div></section>
 
-    <section className="home-section"><div className="home-container"><HomeHeading eyebrow="Patient feedback" title="Experiences shared with the clinic" text="Only authentic, consented and source-verifiable reviews should be published."/><div className="reviews-placeholder"><strong>Verified Google reviews</strong><p>Connect or add verified Google review sources in the CMS before publishing patient quotes or names.</p>{data.contact.mapURL ? <a className="home-text-link" href={data.contact.mapURL} target="_blank" rel="noreferrer">View the clinic on Google Maps</a> : null}</div></div></section>
+    <section className="home-section"><div className="home-container"><HomeHeading eyebrow={reviews.eyebrow} title={reviews.showTestimonials ? homepage.testimonialsHeading : reviews.heading} text={reviews.intro}/><div className="reviews-placeholder">{reviews.showTestimonials && data.testimonials.length ? data.testimonials.map((item) => (
+      <blockquote key={item.id}><p>{item.testimonial}</p><cite>{item.patientName}{item.location ? `, ${item.location}` : ''}</cite></blockquote>
+    )) : <><strong>{reviews.placeholderTitle}</strong><p>{reviews.placeholderText}</p></>}{data.contact.mapURL ? <a className="home-text-link" href={data.contact.mapURL} target="_blank" rel="noreferrer">{reviews.mapLabel}</a> : null}</div></div></section>
 
-    <section className="home-section home-section-tint" id="blog"><div className="home-container"><HomeHeading eyebrow="Health information" title={homepage.blogHeading || 'Recent articles'}/><div className="home-card-grid article-grid">{data.posts.map((post) => <article className="home-media-card" key={post.id}><MediaImage media={post.featuredImage} className="home-card-image" fallbackLabel={`${post.title} article image`}/><div>{post.publishedAt ? <time>{new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium' }).format(new Date(post.publishedAt))}</time> : null}<h3>{post.title}</h3><p>{post.excerpt}</p><a className="home-text-link" href={`/blog/${post.slug}`}>Read More</a></div></article>)}</div></div></section>
+    <section className="home-section home-section-tint" id="blog"><div className="home-container"><HomeHeading eyebrow={homeLabels.blogEyebrow} title={homepage.blogHeading || 'Recent articles'}/><div className="home-card-grid article-grid">{data.posts.map((post) => <article className="home-media-card" key={post.id}><MediaImage media={post.featuredImage} className="home-card-image" fallbackLabel={`${post.title} article image`}/><div>{post.publishedAt ? <time>{new Intl.DateTimeFormat('en-PK', { dateStyle: 'medium' }).format(new Date(post.publishedAt))}</time> : null}<h3>{post.title}</h3><p>{post.excerpt}</p><a className="home-text-link" href={`/blog/${post.slug}`}>{homeLabels.blogLink}</a></div></article>)}</div></div></section>
 
-    <section className="home-section"><div className="home-container home-faq-grid"><HomeHeading eyebrow="Common questions" title="Before you contact the clinic"/><div className="faq-list">{faqs.map((item, index) => <details key={item.question} open={index === 0}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></div></section>
+    <section className="home-section"><div className="home-container home-faq-grid"><HomeHeading eyebrow={faqCopy.eyebrow} title={faqCopy.heading}/><div className="faq-list">{faqs.map((item, index) => <details key={item.question} open={index === 0}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></div></section>
 
-    <section className="home-conversion" id="contact"><div className="home-container conversion-grid"><div><p className="home-eyebrow">Contact Care and Cure</p><h2>Ready to discuss your health concerns?</h2><p>Ask about consultation fees and availability. You can review your message before sending it through WhatsApp.</p><div className="conversion-details"><span>{clinicAddress}</span><span>Monday–Saturday, 11 AM–9 PM</span></div><div className="home-actions"><WhatsAppLink number={waNumber} message={waMessage} placement="final-cta">Chat on WhatsApp</WhatsAppLink><TrackedLink href={`tel:${clinicPhone}`} event="phone_call_click" placement="final-cta" className="home-button home-button-call"><PhoneIcon/>Call Clinic</TrackedLink></div></div><iframe title="Care and Cure clinic location" className="home-map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(clinicAddress)}&output=embed`}/></div></section>
+    <section className="home-conversion" id="contact"><div className="home-container conversion-grid"><div><p className="home-eyebrow">{contactCopy.eyebrow}</p><h2>{contactCopy.useExisting ? homepage.contactCTA.heading || contactCopy.heading : contactCopy.heading}</h2><p>{contactCopy.useExisting ? homepage.contactCTA.text || contactCopy.intro : contactCopy.intro}</p><div className="conversion-details"><span>{clinicAddress}</span><span>{shortHours}</span></div><div className="home-actions"><WhatsAppLink number={waNumber} message={waMessage} placement="final-cta">{contactCopy.whatsappLabel}</WhatsAppLink><TrackedLink href={`tel:${clinicPhone}`} event="phone_call_click" placement="final-cta" className="home-button home-button-call"><PhoneIcon/>{contactCopy.callLabel}</TrackedLink></div></div><iframe title="Care and Cure clinic location" className="home-map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(clinicAddress)}&output=embed`}/></div></section>
 
-    <Footer site={data.site} contact={{ ...data.contact, phone: clinicPhone, address: clinicAddress }} social={data.social} timings={footerTimings}/><WhatsAppButton settings={{ ...whatsapp, number: waNumber, prefilledMessage: waMessage }}/><div className="mobile-contact-bar"><WhatsAppLink number={waNumber} message={waMessage} placement="mobile-sticky">WhatsApp</WhatsAppLink><TrackedLink href={`tel:${clinicPhone}`} event="phone_call_click" placement="mobile-sticky" className="home-button home-button-call"><PhoneIcon/>Call Now</TrackedLink></div>
+    <Footer site={data.site} contact={{ ...data.contact, phone: clinicPhone, address: clinicAddress }} social={data.social} timings={footerTimings} copy={footerCopy}/><WhatsAppButton settings={{ ...whatsapp, number: waNumber, prefilledMessage: waMessage }}/><div className="mobile-contact-bar"><WhatsAppLink number={waNumber} message={waMessage} placement="mobile-sticky">{homeLabels.mobileWhatsapp}</WhatsAppLink><TrackedLink href={`tel:${clinicPhone}`} event="phone_call_click" placement="mobile-sticky" className="home-button home-button-call"><PhoneIcon/>{homeLabels.mobileCall}</TrackedLink></div>
   </main>
 }

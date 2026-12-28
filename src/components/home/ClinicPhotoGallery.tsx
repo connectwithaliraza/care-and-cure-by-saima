@@ -5,18 +5,19 @@ import { useEffect, useRef, useState } from 'react'
 
 import { MediaImage } from '@/components/home/MediaImage'
 import { TrackedLink, WhatsAppLink } from '@/components/home/WhatsAppLink'
-import type { Gallery } from '@/payload-types'
+import type { Gallery, HomepageSetting } from '@/payload-types'
 
 type Props = {
   items: Gallery[]
   address: string
   hours: string
+  labels: Pick<HomepageSetting['visit'], 'addressLabel' | 'hoursLabel' | 'directionsLabel' | 'bookingLabel' | 'photosLabel'>
   directionsURL: string
   whatsappNumber: string
   whatsappMessage: string
 }
 
-export function ClinicPhotoGallery({ items, address, hours, directionsURL, whatsappNumber, whatsappMessage }: Props) {
+export function ClinicPhotoGallery({ items, address, hours, labels, directionsURL, whatsappNumber, whatsappMessage }: Props) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
   const openedFromIndex = useRef(0)
@@ -82,19 +83,19 @@ export function ClinicPhotoGallery({ items, address, hours, directionsURL, whats
             aria-label={`Open photo ${index + 1}: ${item.title}`}
           >
             <MediaImage media={item.image} fallbackLabel={item.title} />
-            {index === items.length - 1 && items.length > 1 ? <span className="clinic-view-all">View all photos</span> : null}
+            {index === items.length - 1 && items.length > 1 ? <span className="clinic-view-all">{labels.photosLabel}</span> : null}
           </button>
         ))}
       </div>
 
       <div className="clinic-info-panel">
         <div className="clinic-info-details">
-          <div><MapPin aria-hidden="true" size={22} /><span><strong>Address</strong>{address}</span></div>
-          <div><Clock3 aria-hidden="true" size={22} /><span><strong>Opening hours</strong>{hours}</span></div>
+          <div><MapPin aria-hidden="true" size={22} /><span><strong>{labels.addressLabel}</strong>{address}</span></div>
+          <div><Clock3 aria-hidden="true" size={22} /><span><strong>{labels.hoursLabel}</strong>{hours}</span></div>
         </div>
         <div className="clinic-info-actions">
-          <TrackedLink href={directionsURL} event="directions_click" placement="clinic" className="home-button home-button-primary">Get Directions</TrackedLink>
-          <WhatsAppLink number={whatsappNumber} message={whatsappMessage} placement="clinic">Book on WhatsApp</WhatsAppLink>
+          <TrackedLink href={directionsURL} event="directions_click" placement="clinic" className="home-button home-button-primary">{labels.directionsLabel}</TrackedLink>
+          <WhatsAppLink number={whatsappNumber} message={whatsappMessage} placement="clinic">{labels.bookingLabel}</WhatsAppLink>
         </div>
       </div>
 

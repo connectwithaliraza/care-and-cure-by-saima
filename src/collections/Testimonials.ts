@@ -13,5 +13,12 @@ export const Testimonials: CollectionConfig = {
     { name: 'rating', type: 'number', min: 1, max: 5, defaultValue: 5 },
     { name: 'location', type: 'text' },
     { name: 'featured', type: 'checkbox', defaultValue: true, index: true },
+    {
+      name: 'approvedForHomepage',
+      label: 'Approved for homepage publication',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { description: 'Enable only for authentic testimonials with documented permission to publish the name and quote.' },
+    },
   ],
 }

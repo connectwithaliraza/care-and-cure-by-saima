@@ -271,6 +271,7 @@ export interface Testimonial {
   rating?: number | null;
   location?: string | null;
   featured?: boolean | null;
+  approvedForHomepage?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -967,6 +968,7 @@ export interface TestimonialsSelect<T extends boolean = true> {
   rating?: T;
   location?: T;
   featured?: T;
+  approvedForHomepage?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1436,6 +1438,152 @@ export interface WhatsappSetting {
  */
 export interface HomepageSetting {
   id: number;
+  trust: {
+    experience: string;
+    experienceSuffix: string;
+    formats: string;
+    privacy: string;
+    location: string;
+  };
+  doctorCopy: {
+    eyebrow: string;
+    subtitle: string;
+    intro: string;
+    areasHeading: string;
+    areas: string;
+    awardTitle: string;
+    awardNote: string;
+    closing: string;
+    useAboutText: boolean;
+  };
+  serviceCopy: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    autismTitle: string;
+    autismText: string;
+    adhdTitle: string;
+    adhdText: string;
+    growthTitle: string;
+    growthText: string;
+    pcosTitle: string;
+    pcosText: string;
+    fertilityTitle: string;
+    fertilityText: string;
+    helpTitle: string;
+    helpText: string;
+    helpButton: string;
+  };
+  steps: {
+    eyebrow: string;
+    heading: string;
+    messageTitle: string;
+    messageText: string;
+    confirmTitle: string;
+    confirmText: string;
+    meetTitle: string;
+    meetText: string;
+  };
+  visit: {
+    eyebrow: string;
+    heading: string;
+    addressLabel: string;
+    hoursLabel: string;
+    directionsLabel: string;
+    bookingLabel: string;
+    photosLabel: string;
+    emptyText: string;
+    bookingMessage: string;
+  };
+  reviews: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    placeholderTitle: string;
+    placeholderText: string;
+    mapLabel: string;
+    showTestimonials: boolean;
+  };
+  faqCopy: {
+    eyebrow: string;
+    heading: string;
+    useCollection: boolean;
+    question1: string;
+    answer1: string;
+    question2: string;
+    answer2: string;
+    question3: string;
+    answer3: string;
+    question4: string;
+    answer4: string;
+    question5: string;
+    answer5: string;
+  };
+  homeLabels: {
+    concernsHeading: string;
+    videoEyebrow: string;
+    videoEmpty: string;
+    blogEyebrow: string;
+    blogLink: string;
+    mobileWhatsapp: string;
+    mobileCall: string;
+    medicalSpecialty: string;
+  };
+  contactCopy: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    whatsappLabel: string;
+    callLabel: string;
+    useExisting: boolean;
+  };
+  appointmentCopy: {
+    useExisting: boolean;
+    eyebrow: string;
+    heading: string;
+    onlineTitle: string;
+    onlineText: string;
+    onlineBenefits: string;
+    onlineButton: string;
+    onlineMessage: string;
+    clinicTitle: string;
+    clinicText: string;
+    clinicBenefits: string;
+    clinicButton: string;
+    clinicMessage: string;
+  };
+  headerCopy: {
+    useClinicDetails: boolean;
+    address: string;
+    hours: string;
+    brandMark: string;
+    about: string;
+    treatments: string;
+    kits: string;
+    allKits: string;
+    videos: string;
+    blog: string;
+    contact: string;
+    menu: string;
+    whatsapp: string;
+    mobileWhatsapp: string;
+  };
+  footerCopy: {
+    useTimings: boolean;
+    hours: string;
+    shortHours: string;
+    days: string;
+    time: string;
+    note: string;
+    schemaHours: string;
+    contact: string;
+    clinicHours: string;
+    follow: string;
+    privacy: string;
+    terms: string;
+    medical: string;
+    disclaimer: string;
+  };
   hero: {
     image?: (number | null) | Media;
     eyebrow: string;
@@ -1656,6 +1804,152 @@ export interface WhatsappSettingsSelect<T extends boolean = true> {
  * via the `definition` "homepage-settings_select".
  */
 export interface HomepageSettingsSelect<T extends boolean = true> {
+  trust?: T | {
+    experience?: T;
+    experienceSuffix?: T;
+    formats?: T;
+    privacy?: T;
+    location?: T;
+  };
+  doctorCopy?: T | {
+    eyebrow?: T;
+    subtitle?: T;
+    intro?: T;
+    areasHeading?: T;
+    areas?: T;
+    awardTitle?: T;
+    awardNote?: T;
+    closing?: T;
+    useAboutText?: T;
+  };
+  serviceCopy?: T | {
+    eyebrow?: T;
+    heading?: T;
+    intro?: T;
+    autismTitle?: T;
+    autismText?: T;
+    adhdTitle?: T;
+    adhdText?: T;
+    growthTitle?: T;
+    growthText?: T;
+    pcosTitle?: T;
+    pcosText?: T;
+    fertilityTitle?: T;
+    fertilityText?: T;
+    helpTitle?: T;
+    helpText?: T;
+    helpButton?: T;
+  };
+  steps?: T | {
+    eyebrow?: T;
+    heading?: T;
+    messageTitle?: T;
+    messageText?: T;
+    confirmTitle?: T;
+    confirmText?: T;
+    meetTitle?: T;
+    meetText?: T;
+  };
+  visit?: T | {
+    eyebrow?: T;
+    heading?: T;
+    addressLabel?: T;
+    hoursLabel?: T;
+    directionsLabel?: T;
+    bookingLabel?: T;
+    photosLabel?: T;
+    emptyText?: T;
+    bookingMessage?: T;
+  };
+  reviews?: T | {
+    eyebrow?: T;
+    heading?: T;
+    intro?: T;
+    placeholderTitle?: T;
+    placeholderText?: T;
+    mapLabel?: T;
+    showTestimonials?: T;
+  };
+  faqCopy?: T | {
+    eyebrow?: T;
+    heading?: T;
+    useCollection?: T;
+    question1?: T;
+    answer1?: T;
+    question2?: T;
+    answer2?: T;
+    question3?: T;
+    answer3?: T;
+    question4?: T;
+    answer4?: T;
+    question5?: T;
+    answer5?: T;
+  };
+  homeLabels?: T | {
+    concernsHeading?: T;
+    videoEyebrow?: T;
+    videoEmpty?: T;
+    blogEyebrow?: T;
+    blogLink?: T;
+    mobileWhatsapp?: T;
+    mobileCall?: T;
+    medicalSpecialty?: T;
+  };
+  contactCopy?: T | {
+    eyebrow?: T;
+    heading?: T;
+    intro?: T;
+    whatsappLabel?: T;
+    callLabel?: T;
+    useExisting?: T;
+  };
+  appointmentCopy?: T | {
+    useExisting?: T;
+    eyebrow?: T;
+    heading?: T;
+    onlineTitle?: T;
+    onlineText?: T;
+    onlineBenefits?: T;
+    onlineButton?: T;
+    onlineMessage?: T;
+    clinicTitle?: T;
+    clinicText?: T;
+    clinicBenefits?: T;
+    clinicButton?: T;
+    clinicMessage?: T;
+  };
+  headerCopy?: T | {
+    useClinicDetails?: T;
+    address?: T;
+    hours?: T;
+    brandMark?: T;
+    about?: T;
+    treatments?: T;
+    kits?: T;
+    allKits?: T;
+    videos?: T;
+    blog?: T;
+    contact?: T;
+    menu?: T;
+    whatsapp?: T;
+    mobileWhatsapp?: T;
+  };
+  footerCopy?: T | {
+    useTimings?: T;
+    hours?: T;
+    shortHours?: T;
+    days?: T;
+    time?: T;
+    note?: T;
+    schemaHours?: T;
+    contact?: T;
+    clinicHours?: T;
+    follow?: T;
+    privacy?: T;
+    terms?: T;
+    medical?: T;
+    disclaimer?: T;
+  };
   hero?:
     | T
     | {

@@ -18,7 +18,12 @@ export const getHomepageData = cache(async () => {
       payload.findGlobal({ slug: 'seo-defaults', depth: 1 }),
       payload.find({ collection: 'hero-slides', where: { active: { equals: true } }, sort: 'order', limit: 10, depth: 1 }),
       payload.find({ collection: 'videos', where: { featured: { equals: true } }, sort: '-publishedAt', limit: 4, depth: 1 }),
-      payload.find({ collection: 'testimonials', where: { featured: { equals: true } }, sort: '-createdAt', limit: 6 }),
+      payload.find({
+        collection: 'testimonials',
+        where: { and: [{ featured: { equals: true } }, { approvedForHomepage: { equals: true } }] },
+        sort: '-createdAt',
+        limit: 6,
+      }),
       payload.find({ collection: 'blog-posts', where: { _status: { equals: 'published' } }, sort: '-publishedAt', limit: 3, depth: 1 }),
       payload.find({ collection: 'medical-kits', where: { and: [{ active: { equals: true } }, { _status: { equals: 'published' } }] }, sort: 'order', limit: 6, depth: 0 }),
       payload.find({ collection: 'faqs', where: { active: { equals: true } }, sort: 'order', limit: 10 }),
