@@ -243,15 +243,18 @@ export default async function AboutPage() {
 
         <EditorialTrust editorial={about.editorial} />
 
-        <section className="doctor-about-tint" aria-labelledby="about-faq-heading">
-          <div className="container doctor-about-section">
-            <h2 id="about-faq-heading">Frequently Asked Questions</h2>
-            <div className="doctor-about-faqs">
-              {aboutFAQs.map(({ question, answer }) => (
-                <div className="doctor-about-panel doctor-about-faq" key={question}>
-                  <h3>{question}</h3>
+        <section className="premium-home home-section" aria-labelledby="about-faq-heading">
+          <div className="home-container home-faq-grid">
+            <div className="home-section-heading">
+              <p className="home-eyebrow">Common questions</p>
+              <h2 id="about-faq-heading">Frequently Asked Questions</h2>
+            </div>
+            <div className="faq-list">
+              {aboutFAQs.map(({ question, answer }, index) => (
+                <details key={question} open={index === 0}>
+                  <summary>{question}</summary>
                   <p>{answer}</p>
-                </div>
+                </details>
               ))}
             </div>
           </div>

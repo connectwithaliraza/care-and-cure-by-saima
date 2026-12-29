@@ -8,7 +8,7 @@
 }
 
 .doctor-about h1,
-.doctor-about h2,
+.doctor-about h2:where(:not(#about-faq-heading)),
 .doctor-about h3 {
   font-weight: 700;
   line-height: 1.16;
@@ -21,7 +21,7 @@
   text-wrap: balance;
 }
 
-.doctor-about h2 {
+.doctor-about h2:where(:not(#about-faq-heading)) {
   font-size: clamp(1.65rem, 3vw, 2.5rem);
   letter-spacing: -.025em;
   text-wrap: balance;
@@ -94,19 +94,6 @@
 .doctor-about-map { width: 100%; min-height: 300px; border: 0; border-radius: 16px; align-self: stretch; }
 .doctor-about-final { text-align: center; }
 .doctor-about-final h2 { margin-bottom: 24px; }
-
-.doctor-about-faqs {
-  display: grid;
-  gap: clamp(14px, 2vw, 26px);
-  margin-top: 24px;
-}
-
-.doctor-about-faq {
-  background: var(--home-white);
-  border: 1px solid var(--home-border);
-}
-
-.doctor-about-faq p { margin-bottom: 0; }
 
 @media (max-width: 850px) {
   .doctor-about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
