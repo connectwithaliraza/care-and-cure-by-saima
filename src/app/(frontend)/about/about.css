@@ -95,6 +95,19 @@
 .doctor-about-final { text-align: center; }
 .doctor-about-final h2 { margin-bottom: 24px; }
 
+.doctor-about-faqs {
+  display: grid;
+  gap: clamp(14px, 2vw, 26px);
+  margin-top: 24px;
+}
+
+.doctor-about-faq {
+  background: var(--home-white);
+  border: 1px solid var(--home-border);
+}
+
+.doctor-about-faq p { margin-bottom: 0; }
+
 @media (max-width: 850px) {
   .doctor-about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

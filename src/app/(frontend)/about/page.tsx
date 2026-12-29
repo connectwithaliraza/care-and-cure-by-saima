@@ -45,6 +45,25 @@ function originalMedia(media: Media | number | null | undefined) {
 
 const areaIcons = [Users, Sprout, Heart, HeartHandshake, HeartPulse, CalendarDays]
 
+const aboutFAQs = [
+  {
+    question: 'Who is Dr. Saima Absar?',
+    answer: 'A homeopathic doctor in Johar Town, Lahore, with 5+ years of experience.',
+  },
+  {
+    question: 'Can I consult Dr. Saima Absar online?',
+    answer: 'Yes, by video call, subject to availability.',
+  },
+  {
+    question: 'Can homeopathy cure autism?',
+    answer: 'No. It does not replace developmental, educational or medical support.',
+  },
+  {
+    question: 'What are the consultation fees?',
+    answer: 'Please message the clinic on WhatsApp.',
+  },
+]
+
 function lines(text: string) {
   return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
 }
@@ -223,6 +242,20 @@ export default async function AboutPage() {
         </section>
 
         <EditorialTrust editorial={about.editorial} />
+
+        <section className="doctor-about-tint" aria-labelledby="about-faq-heading">
+          <div className="container doctor-about-section">
+            <h2 id="about-faq-heading">Frequently Asked Questions</h2>
+            <div className="doctor-about-faqs">
+              {aboutFAQs.map(({ question, answer }) => (
+                <div className="doctor-about-panel doctor-about-faq" key={question}>
+                  <h3>{question}</h3>
+                  <p>{answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="doctor-about-dark">
           <div className="container doctor-about-section doctor-about-final">
