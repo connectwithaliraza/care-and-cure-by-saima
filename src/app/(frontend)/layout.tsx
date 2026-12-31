@@ -2,6 +2,7 @@ import './styles.css'
 import './whatsapp-button.css'
 import './editorial-trust.css'
 import './homepage.css'
+import './mobile.css'
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import Script from 'next/script'
@@ -36,7 +37,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`}
         </Script>
       </head>
-      <body className={plusJakartaSans.variable} suppressHydrationWarning>{children}</body>
+      <body className={`${plusJakartaSans.variable} clinic-frontend`} suppressHydrationWarning>{children}</body>
     </html>
   )
 }

@@ -1,3 +1,4 @@
+import { Menu } from 'lucide-react'
 import type { ContactInformation, HomepageSetting, MedicalKit, SiteSetting } from '@/payload-types'
 import { WhatsAppLink } from './WhatsAppLink'
 
@@ -34,7 +35,7 @@ export function Header({ site, contact, medicalKits = [], whatsappNumber = '+923
             <WhatsAppLink number={whatsappNumber} message={whatsappMessage} placement="header" className="home-button home-button-whatsapp home-button-small">{copy?.whatsapp ?? 'WhatsApp'}</WhatsAppLink>
           </nav>
           <details className="mobile-nav">
-            <summary aria-label="Open navigation">{copy?.menu ?? 'Menu'}</summary>
+            <summary aria-label={copy?.menu ?? 'Menu'}><Menu size={24} aria-hidden="true" /></summary>
             <nav>
               <a href="/about">{copy?.about ?? 'About'}</a><a href="/#treatments">{copy?.treatments ?? 'Treatments'}</a><a href="/#videos">{copy?.videos ?? 'Videos'}</a>
               <a href="/medical-kits">{copy?.kits ?? 'Medical kits'}</a>{medicalKits.map((kit) => <a className="mobile-sub-link" href={`/medical-kits/${kit.slug}`} key={kit.id}>{kit.title}</a>)}

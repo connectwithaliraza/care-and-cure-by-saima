@@ -1,0 +1,112 @@
+@media (max-width: 768px) {
+  .clinic-frontend {
+    --mobile-gutter: clamp(16px, 4vw, 20px);
+    --mobile-section-space: clamp(32px, 6vw, 40px);
+    --mobile-paragraph-space: 14px;
+    --mobile-header-height: 68px;
+    --mobile-image-radius: 14px;
+    --mobile-h1: clamp(28px, 5vw, 32px);
+    --mobile-h2: clamp(24px, 4vw, 26px);
+    --mobile-h3: clamp(18px, 3vw, 20px);
+    --mobile-body: 16px;
+    font-size: var(--mobile-body);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  .clinic-frontend .premium-home { overflow: clip; }
+  .clinic-frontend .container,
+  .clinic-frontend .premium-home .home-container,
+  .clinic-frontend .doctor-about .home-container {
+    width: calc(100% - var(--mobile-gutter) * 2);
+  }
+
+  .clinic-frontend .topbar,
+  .clinic-frontend .site-header .desktop-nav,
+  .clinic-frontend .site-header .brand-mark { display: none; }
+
+  .clinic-frontend .site-header .nav-wrap {
+    min-height: var(--mobile-header-height);
+    gap: 12px;
+  }
+
+  .clinic-frontend .site-header .brand { min-width: 0; }
+  .clinic-frontend .site-header .brand strong { font-size: 16px; line-height: 1.25; }
+  .clinic-frontend .site-header .brand small { font-size: 12px; line-height: 1.25; }
+  .clinic-frontend .mobile-nav { display: block; flex: none; }
+  .clinic-frontend .mobile-nav summary {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    list-style: none;
+    border: 1px solid var(--home-border);
+    border-radius: 10px;
+    color: var(--home-navy);
+  }
+  .clinic-frontend .mobile-nav summary::-webkit-details-marker { display: none; }
+  .clinic-frontend .mobile-nav nav {
+    top: calc(100% + 8px);
+    width: min(280px, calc(100vw - var(--mobile-gutter) * 2));
+    max-height: calc(100dvh - var(--mobile-header-height) - 24px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .clinic-frontend .mobile-nav nav a { display: flex; align-items: center; min-height: 44px; }
+  .clinic-frontend :is(a, summary, button):focus-visible {
+    outline: 2px solid var(--home-teal);
+    outline-offset: 2px;
+  }
+  .clinic-frontend [id] { scroll-margin-top: calc(var(--mobile-header-height) + 12px); }
+
+  .clinic-frontend main :is(h1, h2, h3, p) { overflow-wrap: anywhere; }
+  .clinic-frontend main h1 { font-size: var(--mobile-h1); font-weight: 700; line-height: 1.2; }
+  .clinic-frontend main h2 { font-size: var(--mobile-h2); font-weight: 600; line-height: 1.25; }
+  .clinic-frontend main h3 { font-size: var(--mobile-h3); font-weight: 600; line-height: 1.3; }
+  .clinic-frontend main :is(.prose, .home-hero-copy, .doctor-about-story-copy, .content-hero, .kit-detail-hero, .simple-content-hero) p:not(.eyebrow, .home-eyebrow, .home-support-note) {
+    font-size: var(--mobile-body);
+    line-height: 1.6;
+    margin-bottom: var(--mobile-paragraph-space);
+  }
+  .clinic-frontend main :is(.home-hero, .home-section, .home-conversion, .doctor-about-section, .content-hero, .kit-detail-hero, .section-pad, .simple-content-hero) {
+    padding-block: var(--mobile-section-space);
+  }
+  .clinic-frontend main :is(.content-hero, .kit-detail-hero, .content-layout, .about-page-hero) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .clinic-frontend main :is(.home-button-whatsapp, .whatsapp-float-home) {
+    background: var(--home-teal);
+    color: #fff;
+    min-height: 44px;
+    border-radius: 10px;
+  }
+  .clinic-frontend main .home-button-whatsapp:hover { background: var(--home-teal-dark); }
+  .clinic-frontend main .whatsapp-float-home {
+    right: var(--mobile-gutter);
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+  }
+  .clinic-frontend .mobile-contact-bar { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .clinic-frontend main:has(> .whatsapp-float-home, > .mobile-contact-bar) .footer {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .clinic-frontend main :is(.home-hero-image, .doctor-about-portrait, .doctor-about-award, .doctor-about-story-photos img, .doctor-about-gallery img, .clinic-photo, .home-card-image) {
+    border-radius: var(--mobile-image-radius);
+    max-width: 100%;
+  }
+  .clinic-frontend .home-hero-image {
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
+  }
+  .clinic-frontend .clinic-photo-gallery { width: 100%; margin-inline: 0; padding-inline-end: 0; }
+  .clinic-frontend .clinic-photo-gallery .clinic-photo { width: min(82%, 440px); }
+  .clinic-frontend .doctor-about-social svg { width: 20px; height: 20px; }
+  .clinic-frontend .doctor-about-story-copy { max-width: 65ch; }
+  .clinic-frontend .doctor-about-story-copy p { white-space: pre-line; }
+  .clinic-frontend .doctor-about .faq-list summary { min-height: 52px; }
+}
