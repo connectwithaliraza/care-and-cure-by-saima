@@ -140,7 +140,7 @@ export default async function AboutPage() {
           {doctorPhoto && <MediaImage media={doctorPhoto} className="doctor-about-portrait" fallbackLabel={about.doctorName} priority />}
         </header>
 
-        <div className="doctor-about-tint">
+        <div className="doctor-about-info-band">
           <ul className="container doctor-about-strip">
             <li><Clock3 aria-hidden="true" />{profile.experienceLabel}</li>
             <li><Video aria-hidden="true" />{profile.formatsLabel}</li>
@@ -180,7 +180,7 @@ export default async function AboutPage() {
         </section>
 
         {award && (
-          <section className="doctor-about-dark">
+          <section>
             <div className="container doctor-about-section doctor-about-split">
               <MediaImage media={award.media} className="doctor-about-award" fallbackLabel={award.title} />
               <div>
@@ -202,7 +202,7 @@ export default async function AboutPage() {
           </section>
         )}
 
-        <section className="doctor-about-tint">
+        <section>
           <div className="container doctor-about-section">
             <h2>{consultationCopy.areasHeading}</h2>
             <ul className="doctor-about-grid">
@@ -248,7 +248,7 @@ export default async function AboutPage() {
           </section>
         )}
 
-        <section id="book-appointment" className="doctor-about-tint">
+        <section id="book-appointment">
           <div className="container doctor-about-section">
             {options.eyebrow && <p className="eyebrow">{options.eyebrow}</p>}
             <h2>{options.heading}</h2>
@@ -305,7 +305,7 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <section className="doctor-about-dark">
+        <section>
           <div className="container doctor-about-section doctor-about-final">
             <h2>{pageLabels.finalHeading}</h2>
             <WhatsAppLink number={number} message={message} placement="about-final">{profile.bookingLabel}</WhatsAppLink>

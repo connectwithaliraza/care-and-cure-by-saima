@@ -1,6 +1,24 @@
 .doctor-about {
   color: var(--home-navy);
+  background: var(--home-white);
+  overflow-x: clip;
   overflow-wrap: anywhere;
+}
+
+.doctor-about > :nth-child(even of header, section, .doctor-about-info-band) {
+  position: relative;
+  isolation: isolate;
+}
+
+.doctor-about > :nth-child(even of header, section, .doctor-about-info-band)::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--home-pale);
+  z-index: -1;
 }
 
 .doctor-about-section {
@@ -33,8 +51,6 @@
 .doctor-about .home-button { width: fit-content; max-width: 100%; text-align: center; }
 .doctor-about-section > :last-child { margin-bottom: 0; }
 .doctor-about-tint { background: var(--home-pale); }
-.doctor-about-dark { background: var(--home-navy); color: var(--home-white); }
-.doctor-about-dark p { color: var(--home-white); }
 
 .doctor-about-split {
   display: grid;
