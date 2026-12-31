@@ -11,7 +11,7 @@ import { WhatsAppLink } from '@/components/home/WhatsAppLink'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { EditorialTrust, getEditorialPersonName } from '@/components/site/EditorialTrust'
 import { PageShell } from '@/components/site/PageShell'
-import { displayHours, portrait, publicLink, updateAddress } from '@/lib/clinic'
+import { displayHours, instagramProfile, portrait, publicLink, updateAddress } from '@/lib/clinic'
 import { resolveConsultationOptions } from '@/lib/consultationOptions'
 import { getMediaURL } from '@/lib/media'
 import { createMetadata } from '@/lib/seo'
@@ -89,10 +89,26 @@ export default async function AboutPage() {
   })
   const award = gallery.find(({ category }) => category === 'award' || category === 'awards')
   const clinicPhotos = gallery.filter(({ category }) => category === 'clinic').slice(0, 3)
+  const storyPhotos = [
+    { id: 'story-portrait', src: '/doctor-at-clinic.webp', alt: 'Dr. Saima Absar at her clinic desk' },
+    { id: 'story-7446', src: '/doctor-at-clinic-7446.webp', alt: 'Dr. Saima Absar seated at her desk at Care & Cure' },
+    { id: 'story-7450', src: '/doctor-at-clinic-7450.webp', alt: 'Dr. Saima Absar in the Care & Cure consultation room' },
+    { id: 'story-7458', src: '/clinic-exam-room-7458.webp', alt: 'Examination couch and blue privacy screens at Care & Cure' },
+  ]
+  const socialLinks = [
+    { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=100072491497105', path: 'M14 21v-8h2.7l.4-3H14V8.2c0-.9.3-1.5 1.6-1.5h1.6V4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1v2H8v3h2.8v8z' },
+    { name: 'Instagram', url: instagramProfile(data.social.instagramURL) },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@care.cure.by.dr.s', path: 'M16.6 2c.2 2 1.4 3.2 3.4 3.4v3a7 7 0 0 1-3.4-1v6.8c0 3.5-2.6 5.8-5.7 5.8a5.6 5.6 0 0 1 0-11.2h.8v3.1a2.6 2.6 0 1 0 1.9 2.5V2z' },
+  ]
   const videos = content.videos.flatMap((video) => {
     const thumbnail = originalMedia(video.thumbnail)
     return thumbnail && publicLink(video.url) ? [{ ...video, thumbnail }] : []
   })
+  const instagramPreviews = process.env.NODE_ENV === 'development'
+    ? ['Dhk1lnOhzx4', 'DhiK41qBG4y', 'DhTRZi9BJ3L', 'DhSzrBYB6W2', 'DhF5GKihAA3', 'DhVcGwchWYu']
+        .map((id) => `https://www.instagram.com/p/${id}/`)
+        .filter((url) => !videos.some((video) => video.url.replace(/\/$/, '') === url.slice(0, -1)))
+    : []
   const qualifications = about.qualifications?.trim()
   const credentialItems = [
     qualifications && !/to be verified|to be added|placeholder|years of experience/i.test(qualifications) ? qualifications : '',
@@ -134,15 +150,36 @@ export default async function AboutPage() {
           </ul>
         </div>
 
-        <section className="container doctor-about-section doctor-about-split">
-          <div>
+        <section className="container doctor-about-section doctor-about-split doctor-about-story">
+          <div className="doctor-about-story-copy">
             <h2>{profile.storyHeading}</h2>
             {about.biography.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {socialLinks.length > 0 && (
+              <nav className="doctor-about-social" aria-label="Follow Care and Cure">
+                {socialLinks.map(({ name, url, path }) => (
+                  <a key={name} href={url} className={`doctor-about-social-${name.toLowerCase()}`} target="_blank" rel="noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      {path ? <path fill="currentColor" d={path} /> : <>
+                        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+                        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                      </>}
+                    </svg>
+                    <span>Find us on {name}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
           </div>
-          <aside className="doctor-about-panel doctor-about-tint">
-            <h3>{profile.approachHeading}</h3>
-            <ul>{lines(profile.approachPoints).map((point, index) => <li key={index}>{point}</li>)}</ul>
-          </aside>
+          <div className={`doctor-about-story-photos${storyPhotos.length === 1 ? ' is-single' : ''}`}>
+            {[0, 1].slice(0, storyPhotos.length).map((column) => (
+              <div key={column}>
+                {storyPhotos.filter((_, index) => index % 2 === column).map(({ id, src, alt }) => (
+                  <img className={id === 'story-portrait' ? 'is-portrait' : undefined} key={id} src={src} alt={alt} loading="lazy" />
+                ))}
+              </div>
+            ))}
+          </div>
         </section>
 
         {award && (
@@ -180,10 +217,21 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {videos.length > 0 && (
+        {(videos.length > 0 || instagramPreviews.length > 0) && (
           <section className="container doctor-about-section">
             <h2>{pageLabels.videosHeading}</h2>
             <div className="doctor-about-grid">
+              {instagramPreviews.map((url, index) => (
+                <div className="doctor-about-video" key={url}>
+                  <iframe
+                    className="doctor-about-instagram"
+                    src={`${url}embed/`}
+                    title={`Instagram video ${index + 1} from Care & Cure`}
+                    loading="lazy"
+                    allowFullScreen
+                  />
+                </div>
+              ))}
               {videos.map((video) => (
                 <a className="doctor-about-video" key={video.id} href={video.url} target="_blank" rel="noreferrer">
                   <MediaImage media={video.thumbnail} fallbackLabel={video.title} />
