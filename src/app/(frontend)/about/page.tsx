@@ -104,11 +104,9 @@ export default async function AboutPage() {
     const thumbnail = originalMedia(video.thumbnail)
     return thumbnail && publicLink(video.url) ? [{ ...video, thumbnail }] : []
   })
-  const instagramPreviews = process.env.NODE_ENV === 'development'
-    ? ['Dhk1lnOhzx4', 'DhiK41qBG4y', 'DhTRZi9BJ3L', 'DhSzrBYB6W2', 'DhF5GKihAA3', 'DhVcGwchWYu']
-        .map((id) => `https://www.instagram.com/p/${id}/`)
-        .filter((url) => !videos.some((video) => video.url.replace(/\/$/, '') === url.slice(0, -1)))
-    : []
+  const instagramEmbeds = ['Dhk1lnOhzx4', 'DhiK41qBG4y', 'DhTRZi9BJ3L', 'DhSzrBYB6W2', 'DhF5GKihAA3', 'DhVcGwchWYu']
+    .map((id) => `https://www.instagram.com/p/${id}/`)
+  const otherVideos = videos.filter((video) => !instagramEmbeds.includes(video.url.split(/[?#]/)[0].replace(/\/?$/, '/')))
   const qualifications = about.qualifications?.trim()
   const credentialItems = [
     qualifications && !/to be verified|to be added|placeholder|years of experience/i.test(qualifications) ? qualifications : '',
@@ -157,7 +155,7 @@ export default async function AboutPage() {
             {socialLinks.length > 0 && (
               <nav className="doctor-about-social" aria-label="Follow Care and Cure">
                 {socialLinks.map(({ name, url, path }) => (
-                  <a key={name} href={url} className={`doctor-about-social-${name.toLowerCase()}`} target="_blank" rel="noreferrer">
+                  <a key={name} href={url} className={`doctor-about-social-${name.toLowerCase()}`} aria-label={`Find us on ${name}`} target="_blank" rel="noreferrer">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       {path ? <path fill="currentColor" d={path} /> : <>
                         <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -165,7 +163,6 @@ export default async function AboutPage() {
                         <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
                       </>}
                     </svg>
-                    <span>Find us on {name}</span>
                   </a>
                 ))}
               </nav>
@@ -217,11 +214,11 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {(videos.length > 0 || instagramPreviews.length > 0) && (
+        {(otherVideos.length > 0 || instagramEmbeds.length > 0) && (
           <section className="container doctor-about-section">
             <h2>{pageLabels.videosHeading}</h2>
             <div className="doctor-about-grid">
-              {instagramPreviews.map((url, index) => (
+              {instagramEmbeds.map((url, index) => (
                 <div className="doctor-about-video" key={url}>
                   <iframe
                     className="doctor-about-instagram"
@@ -232,7 +229,7 @@ export default async function AboutPage() {
                   />
                 </div>
               ))}
-              {videos.map((video) => (
+              {otherVideos.map((video) => (
                 <a className="doctor-about-video" key={video.id} href={video.url} target="_blank" rel="noreferrer">
                   <MediaImage media={video.thumbnail} fallbackLabel={video.title} />
                   <h3>{video.title}</h3>

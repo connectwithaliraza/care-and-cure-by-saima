@@ -130,15 +130,12 @@
 
 .doctor-about-social { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 .doctor-about-social a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   color: #fff;
-  font-size: 14px;
-  font-weight: 700;
 }
 .doctor-about-social-facebook { background: #0866ff; }
 .doctor-about-social-instagram { background: linear-gradient(45deg, #f77737, #c13584 55%, #833ab4); }
