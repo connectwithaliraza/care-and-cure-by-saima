@@ -1,4 +1,5 @@
 import './about.css'
+import { InstagramEmbedScript } from './InstagramEmbedScript'
 
 import { CalendarDays, Clock3, Heart, HeartHandshake, HeartPulse, MapPin, Sprout, Users, Video } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -75,7 +76,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const [about, data, content] = await Promise.all([getAbout(), getSiteData(), getAboutSupportingContent()])
-  const { profile, recognition, credentialsCopy, consultationCopy, pageLabels } = about
+  const { profile, credentialsCopy, consultationCopy, pageLabels } = about
   const mapQuery = updateAddress(about.mapQuery || data.contact.address)
   const encodedMapQuery = encodeURIComponent(mapQuery)
   const mapLink = data.contact.mapURL
@@ -87,12 +88,11 @@ export default async function AboutPage() {
     const media = originalMedia(item.image)
     return media ? [{ ...item, media, category: item.category?.trim().toLowerCase() }] : []
   })
-  const award = gallery.find(({ category }) => category === 'award' || category === 'awards')
   const clinicPhotos = gallery.filter(({ category }) => category === 'clinic').slice(0, 3)
   const storyPhotos = [
     { id: 'story-portrait', src: '/doctor-at-clinic.webp', alt: 'Dr. Saima Absar at her clinic desk' },
     { id: 'story-7446', src: '/doctor-at-clinic-7446.webp', alt: 'Dr. Saima Absar seated at her desk at Care & Cure' },
-    { id: 'story-7450', src: '/doctor-at-clinic-7450.webp', alt: 'Dr. Saima Absar in the Care & Cure consultation room' },
+    { id: 'story-award', src: '/doctor-award-ceremony.jpg', alt: 'Dr. Saima Absar receiving an award on stage' },
     { id: 'story-7458', src: '/clinic-exam-room-7458.webp', alt: 'Examination couch and blue privacy screens at Care & Cure' },
   ]
   const socialLinks = [
@@ -179,20 +179,6 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {award && (
-          <section>
-            <div className="container doctor-about-section doctor-about-split">
-              <MediaImage media={award.media} className="doctor-about-award" fallbackLabel={award.title} />
-              <div>
-                <h2>{recognition.heading}</h2>
-                <h3>{recognition.awardTitle}</h3>
-                <p>{recognition.details}</p>
-                {award.caption && <p>{award.caption}</p>}
-              </div>
-            </div>
-          </section>
-        )}
-
         {credentialsCopy.publishVerified && credentialItems.length > 0 && (
           <section className="container doctor-about-section">
             <h2>{credentialsCopy.heading}</h2>
@@ -217,16 +203,13 @@ export default async function AboutPage() {
         {(otherVideos.length > 0 || instagramEmbeds.length > 0) && (
           <section className="container doctor-about-section">
             <h2>{pageLabels.videosHeading}</h2>
+            {instagramEmbeds.length > 0 && <InstagramEmbedScript />}
             <div className="doctor-about-grid doctor-about-videos" role="region" aria-label={pageLabels.videosHeading} tabIndex={0}>
               {instagramEmbeds.map((url, index) => (
                 <div className="doctor-about-video" key={url}>
-                  <iframe
-                    className="doctor-about-instagram"
-                    src={`${url}embed/`}
-                    title={`Instagram video ${index + 1} from Care & Cure`}
-                    loading="lazy"
-                    allowFullScreen
-                  />
+                  <blockquote className="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14">
+                    <a href={url} target="_blank" rel="noreferrer">Instagram video {index + 1}</a>
+                  </blockquote>
                 </div>
               ))}
               {otherVideos.map((video) => (

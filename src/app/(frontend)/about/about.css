@@ -88,12 +88,11 @@
 .doctor-about-area h3, .doctor-about-video h3 { margin: 12px 0 0; }
 .doctor-about-video img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
 .doctor-about-video:hover h3, .doctor-about-video:focus-visible h3 { text-decoration: underline; }
-.doctor-about-instagram {
+.doctor-about-video > .instagram-media {
   display: block;
-  width: 100%;
-  height: 540px;
-  border: 0;
-  border-radius: 12px;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
 }
 
 .doctor-about-gallery {
@@ -191,7 +190,6 @@
     min-width: 0;
     scroll-snap-align: start;
   }
-  .doctor-about-instagram { height: clamp(395px, 120vw, 500px); }
   .doctor-about-gallery { grid-auto-rows: auto; height: auto; gap: 10px; }
   .doctor-about-gallery:not(.doctor-about-gallery-1) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .doctor-about-gallery-3 img:first-child { grid-area: auto / 1 / auto / -1; }
