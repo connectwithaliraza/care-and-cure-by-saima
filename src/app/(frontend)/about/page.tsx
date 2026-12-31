@@ -217,7 +217,7 @@ export default async function AboutPage() {
         {(otherVideos.length > 0 || instagramEmbeds.length > 0) && (
           <section className="container doctor-about-section">
             <h2>{pageLabels.videosHeading}</h2>
-            <div className="doctor-about-grid">
+            <div className="doctor-about-grid doctor-about-videos" role="region" aria-label={pageLabels.videosHeading} tabIndex={0}>
               {instagramEmbeds.map((url, index) => (
                 <div className="doctor-about-video" key={url}>
                   <iframe

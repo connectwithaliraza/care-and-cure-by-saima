@@ -166,12 +166,35 @@
 }
 
 @media (max-width: 640px) {
+  .doctor-about-section { padding-block: 32px; }
+  .doctor-about h1 { font-size: clamp(2rem, 8vw, 2.65rem); }
+  .doctor-about-split { gap: 20px; }
+  .doctor-about-portrait { width: min(100%, 280px); max-height: 340px; justify-self: center; }
+  .doctor-about-strip { gap: 12px; }
+  .doctor-about .home-button { width: 100%; }
   .doctor-about-split,
   .doctor-about-strip,
   .doctor-about-grid,
   .doctor-about-options { grid-template-columns: minmax(0, 1fr); }
-  .doctor-about-gallery { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; height: auto; }
-  .doctor-about-gallery-3 img:first-child { grid-row: auto; }
+  .doctor-about-grid:has(.doctor-about-area) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .doctor-about-area { padding: 14px; }
+  .doctor-about-videos {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+  }
+  .doctor-about-videos > * {
+    flex: 0 0 min(88%, 360px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .doctor-about-instagram { height: clamp(395px, 120vw, 500px); }
+  .doctor-about-gallery { grid-auto-rows: auto; height: auto; gap: 10px; }
+  .doctor-about-gallery:not(.doctor-about-gallery-1) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doctor-about-gallery-3 img:first-child { grid-area: auto / 1 / auto / -1; }
   .doctor-about-gallery img { height: auto; aspect-ratio: 16 / 10; }
-  .doctor-about-map { min-height: 260px; }
+  .doctor-about-map { min-height: 230px; }
 }
