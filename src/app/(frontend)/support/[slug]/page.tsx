@@ -57,7 +57,18 @@ export default async function SupportTopicPage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     <article className="content-page support-topic">
       <div className="container"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Support', href: '/#treatments' }, { label: topic.title }]} /></div>
-      <header className="container content-hero"><div><p className="eyebrow">{topic.eyebrow}</p><h1>{topic.title}</h1><p>{topic.summary}</p></div><MediaImage media={topic.featuredImage} className="content-hero-image" fallbackLabel="Support topic image" /></header>
+      <header className="home-hero support-hero">
+        <div className={`container home-hero-grid${getMediaURL(topic.featuredImage) ? '' : ' support-hero-text-only'}`}>
+          <div className="home-hero-copy">
+            {topic.eyebrow && <p className="home-eyebrow">{topic.eyebrow}</p>}
+            <h1>{topic.title}</h1>
+            <p>{topic.summary}</p>
+          </div>
+          {getMediaURL(topic.featuredImage) && (
+            <MediaImage media={topic.featuredImage} className="home-hero-image support-hero-image" fallbackLabel={topic.title} priority />
+          )}
+        </div>
+      </header>
       <section className="support-band">
         <div className="container">
           <h2>{topic.overviewHeading || 'Understanding this concern'}</h2>
