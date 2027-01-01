@@ -368,6 +368,28 @@ export interface Faq {
  * via the `definition` "support-topics".
  */
 export interface SupportTopic {
+  overviewHeading?: string | null;
+  assessmentHeading?: string | null;
+  signsHeading?: string | null;
+  signsNote?: string | null;
+  stepsHeading?: string | null;
+  activitiesHeading?: string | null;
+  activitiesIntro?: string | null;
+  homeHeading?: string | null;
+  homeIntro?: string | null;
+  careHeading?: string | null;
+  careIntro?: string | null;
+  careListHeading?: string | null;
+  careLimitations?: string | null;
+  ctaHeading?: string | null;
+  ctaText?: string | null;
+  whatsappLabel?: string | null;
+  callLabel?: string | null;
+  homeImage?: (number | null) | Media;
+  signs?: { title: string; description?: string | null; id?: string | null }[] | null;
+  supportSteps?: { title: string; description?: string | null; id?: string | null }[] | null;
+  activities?: { title: string; description?: string | null; image?: (number | null) | Media; id?: string | null }[] | null;
+  homeTips?: { title: string; description?: string | null; id?: string | null }[] | null;
   id: number;
   title: string;
   slug: string;
@@ -1056,6 +1078,28 @@ export interface FaqsSelect<T extends boolean = true> {
  * via the `definition` "support-topics_select".
  */
 export interface SupportTopicsSelect<T extends boolean = true> {
+  overviewHeading?: T;
+  assessmentHeading?: T;
+  signsHeading?: T;
+  signsNote?: T;
+  stepsHeading?: T;
+  activitiesHeading?: T;
+  activitiesIntro?: T;
+  homeHeading?: T;
+  homeIntro?: T;
+  careHeading?: T;
+  careIntro?: T;
+  careListHeading?: T;
+  careLimitations?: T;
+  ctaHeading?: T;
+  ctaText?: T;
+  whatsappLabel?: T;
+  callLabel?: T;
+  homeImage?: T;
+  signs?: T | { title?: T; description?: T; id?: T };
+  supportSteps?: T | { title?: T; description?: T; id?: T };
+  activities?: T | { title?: T; description?: T; image?: T; id?: T };
+  homeTips?: T | { title?: T; description?: T; id?: T };
   title?: T;
   slug?: T;
   eyebrow?: T;
